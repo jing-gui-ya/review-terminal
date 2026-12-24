@@ -1,5 +1,5 @@
 // 复习终端 离线缓存 Service Worker（网络优先，离线回退缓存）
-const CACHE = 'review-terminal-v1';
+const CACHE = 'review-terminal-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', (event) => {
