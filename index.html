@@ -1051,6 +1051,70 @@ fieldset.field {
   margin-top: 12px;
 }
 
+.point-key {
+  margin-bottom: 10px;
+  padding: 11px 13px;
+  border: 1px solid #c5d7cf;
+  border-left: 3px solid var(--brand-2);
+  background: var(--brand-tint);
+}
+
+.point-key__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-bottom: 5px;
+  color: var(--brand);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.point-key__label small {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.point-key__content {
+  color: #20352c;
+  font-size: 14.5px;
+  line-height: 1.78;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.point-detail-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 4px 0 2px;
+}
+
+.point-detail-toggle {
+  color: var(--brand-2);
+}
+
+.point-full {
+  margin: 8px 0 12px;
+  padding: 11px 13px;
+  border: 1px dashed var(--line-strong);
+  background: var(--surface-muted);
+}
+
+.point-full__label {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.point-full .point-body {
+  margin-bottom: 0;
+}
+
 .point-body {
   margin: 0 0 12px;
   color: #2a3731;
@@ -1872,6 +1936,28 @@ fieldset.field {
   line-height: 1.6;
 }
 
+.practice-head__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 10px;
+}
+
+.exam-timer {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-muted);
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
 .progress-track {
   height: 6px;
   margin-bottom: 16px;
@@ -2359,7 +2445,7 @@ fieldset.field {
 
 .summary-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 11px;
   margin: 16px 0;
 }
@@ -2396,6 +2482,186 @@ fieldset.field {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* 模拟考试组卷、计时与结果自评 */
+.practice-setup.exam-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exam-blueprint-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.exam-blueprint-head h2 {
+  margin: 0 0 5px;
+  font-family: var(--font-heading);
+  font-size: 23px;
+  line-height: 1.45;
+}
+
+.exam-blueprint-head .field-hint {
+  margin: 0;
+}
+
+.exam-summary-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.exam-plan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.85fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.exam-plan-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  -webkit-overflow-scrolling: touch;
+}
+
+.exam-plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.exam-plan-table th,
+.exam-plan-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.exam-plan-table th {
+  background: var(--surface-strong);
+  color: var(--muted-strong);
+  font-weight: 600;
+}
+
+.exam-plan-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.exam-plan-config {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exam-rules-note {
+  padding: 10px 12px;
+  border-left: 3px solid var(--brand);
+  background: var(--brand-tint);
+  color: var(--muted-strong);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.exam-rules-note p {
+  margin: 0;
+}
+
+.exam-rules-note p + p {
+  margin-top: 3px;
+}
+
+.exam-warnings {
+  margin-bottom: 0;
+}
+
+.import-exam-blueprint {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border: 1px solid #a9c5b8;
+  border-left: 3px solid var(--brand-2);
+  background: var(--brand-tint);
+  color: var(--muted-strong);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.import-exam-blueprint strong {
+  color: var(--brand);
+  font-size: 13px;
+}
+
+.import-exam-blueprint small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.practice-session-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 14px;
+  padding: 9px 11px;
+  border-left: 3px solid #c28a3a;
+  background: #fbf3e3;
+  color: var(--warn);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.exam-self-eval-list {
+  margin: 18px 0 20px;
+  padding-top: 2px;
+}
+
+.exam-self-eval-item {
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+
+.exam-self-eval-item + .exam-self-eval-item {
+  margin-top: 10px;
+}
+
+.exam-self-eval-item h4 {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.exam-self-eval-answer {
+  margin-top: 8px;
+}
+
+.exam-self-eval-answer strong {
+  color: var(--brand);
+  font-size: 13px;
+}
+
+.exam-self-eval-answer p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.exam-self-eval-item .practice-actions__group {
+  margin-top: 10px;
 }
 
 /* 错题本 */
@@ -3538,6 +3804,19 @@ body.is-printing .toast-region {
     line-height: 1.78;
   }
 
+  .point-key {
+    padding: 9px 10px;
+  }
+
+  .point-key__content {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .point-full {
+    padding: 9px 10px;
+  }
+
   .point-footer {
     flex-direction: column;
     gap: 4px;
@@ -3581,6 +3860,34 @@ body.is-printing .toast-region {
 
   .practice-actions__group .btn {
     flex: 1 1 auto;
+  }
+
+  .practice-head__status {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .exam-blueprint-head {
+    flex-direction: column;
+  }
+
+  .exam-summary-badges {
+    justify-content: flex-start;
+  }
+
+  .exam-plan-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .practice-session-note {
+    align-items: flex-start;
+  }
+
+  .exam-plan-table th,
+  .exam-plan-table td {
+    padding: 7px 8px;
+    font-size: 13px;
   }
 
   .summary-stats {
@@ -3852,7 +4159,7 @@ body.is-printing .toast-region {
 
   const STORAGE_KEY = 'study_data_v1';
   const UI_KEY = 'study_ui_v1';
-  const APP_VERSION = 2;
+  const APP_VERSION = 4;
   const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
   const ASYNC_PARSE_THRESHOLD = 120000;
   const DRAFT_PAGE_SIZE = 20;
@@ -3882,7 +4189,7 @@ body.is-printing .toast-region {
     mastered: { label: '已掌握', className: 'mastered' }
   });
   const VIEWS = ['library', 'questions', 'wrong'];
-  const QUESTION_TABS = ['practice', 'bank', 'import'];
+  const QUESTION_TABS = ['practice', 'exam', 'bank', 'import'];
   const LIBRARY_TABS = ['library', 'sprint', 'import'];
   const JUDGE_OPTIONS = Object.freeze([
     { key: 'A', text: '正确' },
@@ -3926,8 +4233,9 @@ D. 选项四
   const COMPOSITE_FORMAT_SAMPLE = `【知识点部分】
 # 章节名
 ## ★★★ 知识点标题
-正文第一行
-正文第二行
+重点：这里写考试最需要的定义、公式、结论或关键词。
+详细：这里写完整正文，资料库默认折叠，可点开查看。
+正文补充第二行
 
 【题目部分】
 === 题型：单选 | 重要程度：★★★ | 关联知识点：知识点标题
@@ -3967,6 +4275,7 @@ D. 选项四
   let librarySearchTimer = null;
   let questionSearchTimer = null;
   let composingField = null;
+  let examClock = null;
   const yieldToMain = () => new Promise((resolve) => window.setTimeout(resolve, 0));
 
   // ============================================================
@@ -4135,7 +4444,7 @@ D. 选项四
   }
 
   function createDefaultStats() {
-    return { status: 'new', correctStreak: 0, correctCount: 0, wrongCount: 0, lastAnsweredAt: null };
+    return { status: 'new', correctStreak: 0, correctCount: 0, wrongCount: 0, lastAnsweredAt: null, practiceCount: 0, lastPracticedAt: null };
   }
 
   function normalizeStats(raw) {
@@ -4146,6 +4455,8 @@ D. 选项四
     if (Number.isInteger(source.correctCount) && source.correctCount >= 0) stats.correctCount = source.correctCount;
     if (Number.isInteger(source.wrongCount) && source.wrongCount >= 0) stats.wrongCount = source.wrongCount;
     if (isValidDateString(source.lastAnsweredAt)) stats.lastAnsweredAt = source.lastAnsweredAt;
+    if (Number.isInteger(source.practiceCount) && source.practiceCount >= 0) stats.practiceCount = source.practiceCount;
+    if (isValidDateString(source.lastPracticedAt)) stats.lastPracticedAt = source.lastPracticedAt;
     return stats;
   }
 
@@ -4700,6 +5011,7 @@ D. 选项四
           id: pointId,
           title: pointTitle,
           body: typeof rawPoint.body === 'string' ? rawPoint.body : '',
+          keyContent: typeof rawPoint.keyContent === 'string' ? rawPoint.keyContent.slice(0, 4000) : '',
           importance: isValidImportance(rawPoint.importance) ? Number(rawPoint.importance) : 2,
           source: typeof rawPoint.source === 'string' ? rawPoint.source : '',
           tags: Array.isArray(rawPoint.tags)
@@ -4824,6 +5136,7 @@ D. 选项四
       enabledTypes,
       chapters,
       questions,
+      examBlueprint: normalizeExamBlueprint(raw.examBlueprint),
       createdAt: subjectTime,
       updatedAt: isValidDateString(raw.updatedAt) ? raw.updatedAt : subjectTime
     };
@@ -4929,6 +5242,7 @@ D. 选项四
       errors: [],
       logs: [],
       excludedQuestions: {},
+      examBlueprint: null,
       pages: { knowledge: 0, question: 0 },
       busy: false
     };
@@ -4946,6 +5260,8 @@ D. 选项四
       libraryPage: 0,
       sprintPage: 0,
       libraryFilters: defaultLibraryFilters(),
+      libraryDetailOpenAll: false,
+      libraryDetailIds: new Set(),
       masked: new Set(),
       highlightPointId: null,
       chapterEditId: null,
@@ -4953,6 +5269,7 @@ D. 选项四
       questionTab: 'practice',
       questionFilters: defaultQuestionFilters(),
       practice: { settings: defaultPracticeSettings(), session: null },
+      examCount: 20,
       wrongFilters: defaultWrongFilters(),
       wrongExpanded: new Set(),
       print: null
@@ -4960,6 +5277,7 @@ D. 选项四
   }
 
   function resetSubjectScopedUi() {
+    clearExamClock();
     window.clearTimeout(librarySearchTimer);
     window.clearTimeout(questionSearchTimer);
     ui = {
@@ -4969,6 +5287,8 @@ D. 选项四
       libraryPage: 0,
       sprintPage: 0,
       libraryFilters: defaultLibraryFilters(),
+      libraryDetailOpenAll: false,
+      libraryDetailIds: new Set(),
       masked: new Set(),
       highlightPointId: null,
       chapterEditId: null,
@@ -4976,6 +5296,7 @@ D. 选项四
       questionTab: 'practice',
       questionFilters: defaultQuestionFilters(),
       practice: { settings: defaultPracticeSettings(), session: null },
+      examCount: 20,
       wrongFilters: defaultWrongFilters(),
       wrongExpanded: new Set(),
       print: null
@@ -5242,9 +5563,11 @@ D. 选项四
 
   function renderTopActions(subject) {
     let html = '';
-    const inPractice = ui.view === 'questions' && ui.questionTab === 'practice';
-    if (subject && ui.practice.session && !ui.practice.session.finished && !inPractice) {
-      html += '<button type="button" class="btn btn-secondary" data-action="resume-practice">继续练习</button>';
+    const session = ui.practice.session;
+    const sessionTab = session && session.exam ? 'exam' : 'practice';
+    const inSessionView = ui.view === 'questions' && ui.questionTab === sessionTab;
+    if (subject && session && !session.finished && !inSessionView) {
+      html += `<button type="button" class="btn btn-secondary" data-action="resume-practice">${session.exam ? '继续考试' : '继续练习'}</button>`;
     }
     html += `<button type="button" class="btn btn-secondary" data-action="export-data"${subject ? '' : ' disabled title="请先新建或导入一个科目"'}>导出数据</button>`;
     html += '<button type="button" class="btn btn-secondary" data-action="import-data">导入数据</button>';
@@ -5523,7 +5846,10 @@ D. 选项四
               const item = findQuestion(subject, id);
               return item && !subject.enabledTypes.includes(item.type);
             });
-            if (sessionHasDisabledType) ui.practice.session = null;
+            if (sessionHasDisabledType) {
+              clearExamClock();
+              ui.practice.session = null;
+            }
           }
         }
         ensureUiSelections(subject);
@@ -5771,6 +6097,112 @@ D. 选项四
     return { chapters, errors, pointCount };
   }
 
+  // 资料库默认只展示考试最需要的重点词句，完整正文通过“详细内容”开关展开。
+  // 新格式可在正文中写“重点：…”/“关键词：…”或【重点】段落；旧资料没有标记时从正文自动提炼。
+  const KNOWLEDGE_KEY_SECTION_LABELS = /^(?:重点(?:词句)?|关键词|考点|必背|核心|速记|记忆点)$/;
+  const KNOWLEDGE_KEY_LINE_LABEL = /^(重点词句|重点|关键词|考点|必背|核心|速记|记忆点)\s*[：:]\s*(.+)$/;
+  const KNOWLEDGE_KEY_CUE_RE = /(?:是指|指的是|定义|称为|叫做|核心|关键|重点|必背|必考|考点|公式|定理|定律|结论|注意|易错|区别|条件|特点|特征|性质|作用|意义|用途|步骤|方法|原则|规律|单位|适用|反应式|方程式|守恒|必须|只能|不能|只与|越大|越小|越强|越弱|升高|降低|正比|反比|等于)/;
+
+  function cleanKnowledgeKeyText(raw) {
+    return String(raw || '')
+      .replace(/\r/g, '')
+      .replace(/^\s*(?:[-*•·●]|[0-9]+[.、)）]|[（(][0-9]+[)）])\s*/, '')
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/__(.+?)__/g, '$1')
+      .replace(/==(.+?)==/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .trim();
+  }
+
+  function extractExplicitKnowledgeKeyContent(body) {
+    const lines = String(body || '').replace(/\r\n?/g, '\n').split('\n');
+    const parts = [];
+    let inKeySection = false;
+    lines.forEach((rawLine) => {
+      const line = rawLine.trim();
+      if (!line) return;
+      const section = line.match(/^【([^】]{1,16})】\s*(.*)$/);
+      if (section) {
+        const label = section[1].replace(/\s+/g, '');
+        if (KNOWLEDGE_KEY_SECTION_LABELS.test(label)) {
+          inKeySection = true;
+          const inline = cleanKnowledgeKeyText(section[2]);
+          if (inline) parts.push(inline);
+          return;
+        }
+        inKeySection = false;
+        return;
+      }
+      const inline = line.match(KNOWLEDGE_KEY_LINE_LABEL);
+      if (inline) {
+        const content = cleanKnowledgeKeyText(inline[2]);
+        if (content) parts.push(content);
+        return;
+      }
+      if (inKeySection) {
+        const content = cleanKnowledgeKeyText(line);
+        if (content) parts.push(content);
+      }
+    });
+    return Array.from(new Set(parts)).join('\n').trim();
+  }
+
+  function extractKnowledgeKeyContent(body, title = '') {
+    const source = String(body || '').replace(/\r\n?/g, '\n').trim();
+    if (!source) return '';
+    const explicit = extractExplicitKnowledgeKeyContent(source);
+    if (explicit) return explicit;
+    const plain = source.split('\n').map(cleanKnowledgeKeyText).filter(Boolean).join('\n');
+    if (plain.length <= 220) return plain;
+    const sentences = [];
+    source.split('\n').forEach((line) => {
+      const cleaned = cleanKnowledgeKeyText(line);
+      if (!cleaned) return;
+      const parts = cleaned.match(/[^。！？!?；;]+[。！？!?；;]?/g) || [cleaned];
+      parts.map((part) => part.trim()).filter(Boolean).forEach((text) => sentences.push(text));
+    });
+    if (sentences.length === 0) return plain.slice(0, 220);
+    const titleHint = String(title || '').trim().slice(0, 6);
+    const ranked = sentences.map((text, index) => {
+      let score = 0;
+      if (index === 0) score += 2;
+      if (KNOWLEDGE_KEY_CUE_RE.test(text)) score += 4;
+      if (/^(?:定义|公式|结论|注意|易错|特点|特征|作用|意义|条件|步骤|方法|原则)[：:]/.test(text)) score += 3;
+      if (text.length >= 8 && text.length <= 90) score += 2;
+      if (text.length > 150) score -= 2;
+      if (/^(?:例如|比如|如图|如表|见下|下面|我们|大家|通常可以)/.test(text)) score -= 2;
+      if (titleHint && text.includes(titleHint)) score += 1;
+      if (/[＝=<>≤≥→]|\\ce\{|\\frac|smiles:/.test(text)) score += 2;
+      return { text, index, score };
+    });
+    const selected = [0];
+    ranked.slice(1).sort((a, b) => b.score - a.score || a.index - b.index).forEach((item) => {
+      if (selected.length >= 3) return;
+      if (item.text.length > 170) return;
+      if (item.score < 2 && selected.length >= 2) return;
+      const totalLength = selected.reduce((sum, index) => sum + sentences[index].length, 0);
+      if (totalLength + item.text.length > 240 && selected.length >= 2) return;
+      selected.push(item.index);
+    });
+    let key = selected.sort((a, b) => a - b).map((index) => sentences[index]).join('');
+    if (key.length < 70 && sentences.length > selected.length) {
+      for (let index = 0; index < sentences.length && key.length < 120; index += 1) {
+        if (selected.includes(index)) continue;
+        if (key.length + sentences[index].length > 180) continue;
+        key += sentences[index];
+        selected.push(index);
+      }
+    }
+    if (key.length > 280) key = key.slice(0, 277).replace(/[，,；;、。\s]+$/, '') + '…';
+    return key.trim() || plain.slice(0, 220);
+  }
+
+  function getPointKeyContent(point) {
+    const stored = String(point && point.keyContent || '').replace(/\r\n?/g, '\n').trim();
+    if (stored) return stored;
+    return extractKnowledgeKeyContent(point && point.body, point && point.title);
+  }
+
   function getFilteredLibraryChapters(subject) {
     const filters = ui.libraryFilters;
     const keyword = filters.keyword.trim().toLowerCase();
@@ -5780,7 +6212,7 @@ D. 选项四
       let points = chapter.points.filter((point) => {
         if (!matchesImportanceFilter(point.importance, filters.importance)) return false;
         if (!keyword) return true;
-        const haystack = [point.title, point.body, point.source, (point.tags || []).join(' ')].join('\n').toLowerCase();
+        const haystack = [point.title, point.keyContent, point.body, point.source, (point.tags || []).join(' ')].join('\n').toLowerCase();
         return haystack.includes(keyword);
       });
       if (filters.sort === 'importance') {
@@ -5834,6 +6266,10 @@ D. 选项四
     const imp = importanceMeta(point.importance);
     const summary = getPointMasterySummary(subject, point.id);
     const highlighted = ui.highlightPointId === point.id;
+    const keyContent = getPointKeyContent(point);
+    const bodyText = String(point.body || '').replace(/\r\n?/g, '\n').trim();
+    const hasMoreDetail = Boolean(bodyText) && bodyText.replace(/\s+/g, ' ').trim() !== keyContent.replace(/\s+/g, ' ').trim();
+    const detailOpen = Boolean(ui.libraryDetailOpenAll) || ui.libraryDetailIds.has(point.id);
     const importanceOptions = [3, 2, 1].map((value) => `<option value="${value}"${Number(point.importance) === value ? ' selected' : ''}>${importanceText(value)}</option>`).join('');
     const tags = Array.isArray(point.tags) && point.tags.length > 0
       ? `<div class="point-tags">${point.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div>`
@@ -5842,11 +6278,23 @@ D. 选项四
       ? `<button type="button" class="btn btn-ghost btn-small" data-action="edit-point" data-point-id="${escapeAttr(point.id)}">编辑</button>
          <button type="button" class="btn btn-danger btn-small" data-action="delete-point" data-point-id="${escapeAttr(point.id)}">删除</button>`
       : '';
+    const keyHtml = `<div class="point-key">
+      <div class="point-key__label"><span>重点速览</span><small>默认显示 · 考试优先看</small></div>
+      <div class="point-key__content">${keyContent ? escapeHtml(keyContent) : '<span class="muted">暂无重点内容，可点击“编辑”补充正文或重点词句。</span>'}</div>
+    </div>`;
+    const detailToggle = hasMoreDetail && !ui.libraryDetailOpenAll
+      ? `<div class="point-detail-row"><button type="button" class="btn btn-ghost btn-small point-detail-toggle" data-action="toggle-point-detail" data-point-id="${escapeAttr(point.id)}" aria-expanded="${detailOpen ? 'true' : 'false'}">${detailOpen ? '收起详细内容' : '查看详细内容'}</button></div>`
+      : '';
+    const fullBodyHtml = detailOpen && bodyText
+      ? `<div class="point-full"><div class="point-full__label">详细内容</div><div class="point-body">${escapeHtml(point.body)}</div></div>`
+      : '';
     const detailHtml = masked
-      ? '<div class="mask-placeholder">正文已遮住。先在心里回忆要点，再点击“显示”核对。</div>'
+      ? '<div class="mask-placeholder">重点内容和详细正文已遮住。先在心里回忆要点，再点击“显示”核对。</div>'
       : `<div class="point-details">
-          <div class="point-body">${point.body ? escapeHtml(point.body) : '<span class="muted">暂无正文</span>'}</div>
+          ${keyHtml}
           ${tags}
+          ${detailToggle}
+          ${fullBodyHtml}
           <div class="point-footer">
             <span>来源：${escapeHtml(point.source || '未填写')}</span>
             <span class="mastery-summary">名下题目：${masterySummaryText(summary)}</span>
@@ -5967,6 +6415,7 @@ D. 选项四
       </div>
       <div class="toolbar__group push-right">
         <button type="button" class="btn btn-secondary toggle-btn" data-action="toggle-only-must" aria-pressed="${onlyMust}">只看必背</button>
+        <button type="button" class="btn btn-secondary toggle-btn" data-action="toggle-library-detail" aria-pressed="${ui.libraryDetailOpenAll}">${ui.libraryDetailOpenAll ? '收起详细内容' : '显示详细内容'}</button>
         <button type="button" class="btn btn-secondary" data-action="print-library">打印资料库</button>
       </div>
     </div>`;
@@ -5974,15 +6423,15 @@ D. 选项四
     const filterPanel = `<div class="filter-panel" aria-label="资料库筛选">
       <label class="filter-field"><span>章节</span><select id="libraryChapterFilter">${chapterOptions}</select></label>
       <label class="filter-field"><span>重要程度</span><select id="libraryImportanceFilter">${importanceOptions}</select></label>
-      <label class="filter-field filter-field--grow"><span>关键词</span><input type="search" id="libraryKeyword" value="${escapeAttr(filters.keyword)}" placeholder="搜索标题、正文、标签或来源" autocomplete="off"></label>
+      <label class="filter-field filter-field--grow"><span>关键词</span><input type="search" id="libraryKeyword" value="${escapeAttr(filters.keyword)}" placeholder="搜索标题、重点、正文、标签或来源" autocomplete="off"></label>
       <label class="filter-field"><span>排序</span><select id="librarySort">${sortOptions}</select></label>
       <div class="filter-actions"><button type="button" class="btn btn-ghost btn-small" data-action="clear-library-filters">清除筛选</button></div>
     </div>`;
 
-    const reciteBar = renderReciteBar(groups, '背诵模式：每张卡片默认显示正文。点击“全部遮住”后逐条点开自测，也可单独遮住某一张。');
+    const reciteBar = renderReciteBar(groups, '背诵模式：每张卡片默认只显示重点速览，详细正文需手动展开。点击“全部遮住”后逐条点开自测。');
     const resultMeta = `<div class="result-meta">
       <span>当前共 ${shownPoints} 个知识点${paged.pageCount > 1 ? `，本页显示 ${paged.start + 1}–${paged.end} 条` : ''}${onlyMust ? '，只看必背已开启' : ''}</span>
-      <span>筛选条件可组合使用</span>
+      <span>${ui.libraryDetailOpenAll ? '全部详细内容已展开' : '默认只显示重点速览 · 详细内容按需展开'}</span>
     </div>`;
 
     let content = '';
@@ -6024,6 +6473,7 @@ D. 选项四
     const pagerHtml = renderPager('sprint', paged, '必背知识点');
     const maskButtons = total > 0
       ? `<div class="toolbar__group push-right">
+          <button type="button" class="btn btn-secondary toggle-btn" data-action="toggle-library-detail" aria-pressed="${ui.libraryDetailOpenAll}">${ui.libraryDetailOpenAll ? '收起详细内容' : '显示详细内容'}</button>
           <button type="button" class="btn btn-secondary" data-action="mask-all">全部遮住</button>
           <button type="button" class="btn btn-secondary" data-action="toggle-all-mask">${visiblePointIds(groups).every((id) => ui.masked.has(id)) ? '全部展开' : '全部收起'}</button>
         </div>`
@@ -6282,16 +6732,26 @@ D. 选项四
         </div>
         <fieldset class="field"><legend>重要程度</legend><div class="radio-row">${importanceOptions}</div></fieldset>
         <label class="field"><span>正文（可多行）</span><textarea name="body" rows="8" placeholder="写下定义、公式、要点或易错提醒。">${escapeHtml(point ? point.body : '')}</textarea></label>
+        <label class="field"><span>重点词句（默认展示）</span><textarea name="keyContent" rows="4" placeholder="只保留考试最需要的定义、公式、结论和关键词；留空则自动从正文提炼。">${escapeHtml(point ? (point.keyContent || '') : '')}</textarea></label>
         <div class="field-row">
           <label class="field"><span>来源备注</span><input type="text" name="source" maxlength="160" value="${escapeAttr(point ? point.source : '')}" placeholder="例如：教材第 3 章、课堂笔记" autocomplete="off"></label>
           <label class="field"><span>自定义标签</span><input type="text" name="tags" maxlength="300" value="${escapeAttr(point ? (point.tags || []).join('，') : '')}" placeholder="多个标签用逗号分隔" autocomplete="off"></label>
         </div>
-        <p class="field-hint">同章节内建议使用不同标题。题目按知识点标题关联资料，重命名后可在题库中重新选择关联。</p>`,
+        <p class="field-hint">资料库默认只显示“重点词句”，完整正文点击“查看详细内容”展开。重点词句留空时，会按正文自动提炼；正文里写“重点：…”或“关键词：…”可明确指定。同章节内建议使用不同标题，题目按知识点标题关联资料。</p>`,
       onSubmit: (formData) => {
         const currentSubject = getSubject();
         if (!currentSubject) return false;
         const title = String(formData.get('title') || '').trim();
         const body = String(formData.get('body') || '').replace(/\r\n?/g, '\n').trim();
+        let keyContent = String(formData.get('keyContent') || '').replace(/\r\n?/g, '\n').trim();
+        if (found) {
+          const previousAuto = extractKnowledgeKeyContent(found.point.body, found.point.title).trim();
+          const previousKey = String(found.point.keyContent || '').trim();
+          const contentChanged = body !== found.point.body || title !== found.point.title;
+          if (contentChanged && keyContent && keyContent === previousKey && keyContent === previousAuto) {
+            keyContent = extractKnowledgeKeyContent(body, title);
+          }
+        }
         const source = String(formData.get('source') || '').trim();
         const tags = normalizeTagsInput(formData.get('tags'));
         const selectedChapterId = String(formData.get('chapterId') || '');
@@ -6303,6 +6763,10 @@ D. 选项四
         }
         if (title.length > 120) {
           setModalError('知识点标题请控制在 120 个字以内。');
+          return false;
+        }
+        if (keyContent.length > 4000) {
+          setModalError('重点词句请控制在 4000 个字以内。');
           return false;
         }
         if (!chapter) {
@@ -6333,6 +6797,7 @@ D. 选项四
             ...fresh.point,
             title,
             body,
+            keyContent,
             importance: impValue,
             source,
             tags,
@@ -6349,6 +6814,7 @@ D. 选项四
             id: uid('kp'),
             title,
             body,
+            keyContent,
             importance: impValue,
             source,
             tags,
@@ -6471,6 +6937,7 @@ D. 选项四
       chapter,
       title: point.title,
       body: point.body || '',
+      keyContent: extractKnowledgeKeyContent(point.body || '', point.title || ''),
       importance: 2
     };
   }
@@ -6509,6 +6976,7 @@ D. 选项四
       chapter,
       title: title.slice(0, 120),
       body: cleaned,
+      keyContent: extractKnowledgeKeyContent(cleaned, title.slice(0, 120)),
       importance: 2
     };
   }
@@ -6559,10 +7027,156 @@ D. 选项四
 
   // 综合格式自动分流：带【知识点部分】/【题目部分】标记时严格按标记分段；
   // 未带标记时，只含题目或只含知识点的文件也能自动识别；两部分同时存在但无标记时，在第一个题头前切开。
+  const EXAM_SECTION_MARKERS = new Set(['【模拟考试设置】', '【模拟考试】', '【组卷设置】', '【考试设置】', '【组卷要求】']);
+  const EXAM_TYPE_WORDS = [
+    ['化学结构式填空', 'chem'], ['化学结构式', 'chem'], ['结构式填空', 'chem'], ['化学式填空', 'chem'], ['结构式', 'chem'],
+    ['单项选择题', 'single'], ['单项选择', 'single'], ['单选题', 'single'], ['单选', 'single'],
+    ['多项选择题', 'multiple'], ['多项选择', 'multiple'], ['多选题', 'multiple'], ['多选', 'multiple'],
+    ['是非题', 'judge'], ['判断题', 'judge'], ['判断', 'judge'],
+    ['填空题', 'fill'], ['填空', 'fill'],
+    ['简答题', 'short'], ['简答', 'short'],
+    ['计算分析题', 'calc'], ['计算题', 'calc'], ['计算', 'calc']
+  ];
+  const EXAM_TYPE_LOOKUP = new Map(EXAM_TYPE_WORDS);
+  const EXAM_META_KEYS = /^(名称|试卷名称|考试名称|标题|title)$/i;
+  const EXAM_DURATION_KEYS = /^(时长|考试时长|建议时长|时间|duration)$/i;
+  const EXAM_TOTAL_KEYS = /^(总题数|总题量|题量|考试题数|题目总数|试卷总题数|total|totalCount)$/i;
+
+  function parseExamDurationMinutes(value) {
+    const text = String(value || '').normalize('NFKC');
+    const hours = text.match(/(\d+(?:\.\d+)?)\s*(?:小时|h\b)/i);
+    const minutes = text.match(/(\d+)\s*(?:分钟|min)/i);
+    if (hours || minutes) return Math.max(1, Math.round((hours ? Number(hours[1]) * 60 : 0) + (minutes ? Number(minutes[1]) : 0)));
+    const bare = text.match(/^\s*(\d+)\s*$/);
+    return bare ? Math.max(1, Number(bare[1])) : null;
+  }
+
+  function parseExamTypeRules(text) {
+    const compact = String(text || '').normalize('NFKC').replace(/\s+/g, '');
+    const names = EXAM_TYPE_WORDS.map((pair) => pair[0]).sort((a, b) => b.length - a.length).map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const re = new RegExp(`(?:([0-9]+)(?:道|题|小题)?)?(${names.join('|')})(?:[（(]?[：:]?(?:共)?([0-9]+)(?:道|题|小题)?[）)]?)?`, 'g');
+    const rules = [];
+    const rawMatches = [];
+    const add = (type, count) => {
+      let rule = rules.find((item) => item.type === type);
+      if (!rule) { rule = { type, count: null }; rules.push(rule); }
+      if (Number.isInteger(count) && count > 0) rule.count = (rule.count || 0) + count;
+    };
+    let match;
+    while ((match = re.exec(compact)) !== null) {
+      const type = EXAM_TYPE_LOOKUP.get(match[2]);
+      if (!type) continue;
+      const countText = match[1] || match[3] || '';
+      rawMatches.push({ type, count: countText ? Number(countText) : null, start: match.index, end: re.lastIndex });
+      if (match[0].length === 0) re.lastIndex += 1;
+    }
+    // 同一行里常见“单选（每题2分，共20题）、多选（共10题）”这种夹带分值说明的写法：
+    // 在本题型到下一题型之间再找一次“共/计 + 数字 + 道/题/小题”，作为该题型的题量。
+    rawMatches.forEach((item, index) => {
+      let count = item.count;
+      if (count === null) {
+        const nextStart = index < rawMatches.length - 1 ? rawMatches[index + 1].start : compact.length;
+        const tail = compact.slice(item.end, nextStart);
+        const unitMatch = tail.match(/(?:共|计|总计)?([0-9]+)(?:道|题|小题)/);
+        if (unitMatch) count = Number(unitMatch[1]);
+        else {
+          const colonMatch = tail.match(/[：:](?:共)?([0-9]+)(?=$|[；;、，,])/);
+          if (colonMatch) count = Number(colonMatch[1]);
+        }
+      }
+      add(item.type, count);
+    });
+    // 兼容“单项选择题（每小题2分，共20题）”这种分值说明夹在题量与单位之间的写法。
+    const countWithoutDirect = rules.filter((rule) => rule.count === null);
+    if (rules.length === 1 && countWithoutDirect.length === 1) {
+      const indirect = Array.from(String(text || '').normalize('NFKC').matchAll(/(?:共|计)\s*([0-9]+)\s*(?:道|题|小题)/g));
+      if (indirect.length > 0) rules[0].count = Number(indirect[indirect.length - 1][1]);
+    }
+    return rules;
+  }
+
+  function parseExamBlueprint(raw) {
+    const source = String(raw || '').replace(/\r\n?/g, '\n').trim();
+    if (!source) return null;
+    const blueprint = { title: '', durationMinutes: null, totalCount: null, rules: [] };
+    source.split('\n').map((line) => line.trim()).filter(Boolean).forEach((rawLine) => {
+      if (/^[#>*`-]+$/.test(rawLine)) return;
+      const line = rawLine.replace(/^(?:[-*•]\s+|[（(]?[一二三四五六七八九十0-9]+[）)、.．]\s*)/, '').trim();
+      const kv = line.match(/^([^：:]{1,24})[：:]\s*(.+)$/);
+      if (kv) {
+        const key = kv[1].trim();
+        const value = kv[2].trim();
+        if (EXAM_META_KEYS.test(key)) { blueprint.title = value.slice(0, 80); return; }
+        if (EXAM_DURATION_KEYS.test(key)) { const minutes = parseExamDurationMinutes(value); if (minutes) blueprint.durationMinutes = minutes; return; }
+        if (EXAM_TOTAL_KEYS.test(key)) { const number = Number((value.match(/\d+/) || [''])[0]); if (Number.isInteger(number) && number > 0) blueprint.totalCount = number; return; }
+      }
+      const rules = parseExamTypeRules(line);
+      rules.forEach((rule) => {
+        let existing = blueprint.rules.find((item) => item.type === rule.type);
+        if (!existing) { existing = { type: rule.type, count: null }; blueprint.rules.push(existing); }
+        if (rule.count) existing.count = (existing.count || 0) + rule.count;
+      });
+    });
+    return blueprint.rules.length > 0 || blueprint.totalCount || blueprint.durationMinutes || blueprint.title ? blueprint : null;
+  }
+
+  function normalizeExamBlueprint(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const result = { title: String(raw.title || '').trim().slice(0, 80), durationMinutes: null, totalCount: null, rules: [] };
+    const duration = Number(raw.durationMinutes);
+    if (Number.isFinite(duration) && duration > 0) result.durationMinutes = Math.min(1440, Math.round(duration));
+    const total = Number(raw.totalCount);
+    if (Number.isInteger(total) && total > 0) result.totalCount = Math.min(500, total);
+    if (Array.isArray(raw.rules)) {
+      raw.rules.forEach((rule) => {
+        if (!rule || !TYPE_MAP[rule.type]) return;
+        let existing = result.rules.find((item) => item.type === rule.type);
+        if (!existing) { existing = { type: rule.type, count: null }; result.rules.push(existing); }
+        const count = Number(rule.count);
+        if (Number.isInteger(count) && count > 0) existing.count = (existing.count || 0) + Math.min(500, count);
+      });
+    }
+    return result.title || result.durationMinutes || result.totalCount || result.rules.length > 0 ? result : null;
+  }
+
+  function examBlueprintSummary(bp) {
+    if (!bp) return '未设置题库组卷规则：模拟考试将自动从可用题型中均衡组卷。';
+    const parts = [];
+    if (bp.title) parts.push(bp.title);
+    if (bp.durationMinutes) parts.push(`${bp.durationMinutes} 分钟`);
+    if (bp.totalCount) parts.push(`总题数 ${bp.totalCount}`);
+    if (bp.rules.length > 0) parts.push('规定题型：' + bp.rules.map((rule) => `${typeLabel(rule.type)}${rule.count ? ' ' + rule.count + ' 题' : '（题量自动）'}`).join('、'));
+    else if (!bp.totalCount && !bp.durationMinutes) parts.push('未规定具体题型，将自动从全部可用题型组卷');
+    else parts.push('未规定具体题型，将自动从全部可用题型均衡组卷');
+    return parts.join('；');
+  }
+
+  // 兼容没有显式【模拟考试设置】标记、但在题目前写了“考试时长/题型分布/单选20题”等组卷信息的导入文件。
+  const EXAM_AUTO_KEY_RE = /^(?:试卷名称|考试名称|考试时长|建议时长|考试时间|时长|总题数|总题量|考试题数|题目总数|题型分布|考试题型|组卷要求|组卷规则|考试设置|总分|满分)\s*[：:]/;
+  const EXAM_AUTO_TYPE_RE = /^(?:[（(]?[一二三四五六七八九十0-9]+[）)、.．]\s*)?(?:\d+\s*(?:道|题|小题)\s*)?(?:化学结构式填空|结构式填空|化学式填空|单项选择题|单项选择|单选题|单选|多项选择题|多项选择|多选题|多选|判断题|判断|填空题|填空|简答题|简答|计算分析题|计算题|计算|结构式)(?:题)?(?:[（(][^）)]*\d+\s*(?:道|题|小题)[^）)]*[）)]|[：:]?\s*(?:共|计)?\s*\d+\s*(?:道|题|小题))/;
+
+  function isExamSettingLine(line) {
+    const text = String(line || '').trim();
+    if (!text || /^===/.test(text)) return false;
+    if (EXAM_AUTO_KEY_RE.test(text)) return true;
+    if (/^(?:考试)?题型\s*[：:]/.test(text) && /(?:单选|多选|判断|填空|简答|计算|结构式)/.test(text)) return true;
+    return EXAM_AUTO_TYPE_RE.test(text);
+  }
+
+  function partitionExamSettingLines(lines) {
+    const examLines = [];
+    const rest = [];
+    (lines || []).forEach((line) => {
+      if (isExamSettingLine(line)) examLines.push(line);
+      else rest.push(line);
+    });
+    return { examLines, rest };
+  }
+
   function splitImportSections(rawText) {
     const source = String(rawText || '').replace(/\r\n?/g, '\n');
     const lines = source.split('\n');
-    const marked = { knowledge: [], questions: [], unstaged: [] };
+    const marked = { knowledge: [], questions: [], exam: [], unstaged: [] };
     let current = null;
     let markerCount = 0;
     lines.forEach((line) => {
@@ -6577,14 +7191,29 @@ D. 选项四
         markerCount += 1;
         return;
       }
+      if (EXAM_SECTION_MARKERS.has(trimmed)) {
+        current = 'exam';
+        markerCount += 1;
+        return;
+      }
       if (current) marked[current].push(line);
       else if (trimmed !== '') marked.unstaged.push(trimmed);
     });
     if (markerCount > 0) {
+      let examText = marked.exam.join('\n').trim();
+      // 有些文件把组卷规则写在【题目部分】之前且没加【模拟考试设置】标记；满足“明确的组卷信息”时自动归入考试规则，避免误当未归类文字。
+      if ((marked.knowledge.length > 0 || marked.questions.length > 0) && marked.unstaged.length > 0) {
+        const auto = partitionExamSettingLines(marked.unstaged);
+        if (auto.examLines.length > 0) {
+          examText = [examText, auto.examLines.join('\n').trim()].filter(Boolean).join('\n');
+          marked.unstaged = auto.rest;
+        }
+      }
       return {
         hasMarkers: true,
         knowledgeText: marked.knowledge.join('\n').trim(),
         questionText: marked.questions.join('\n').trim(),
+        examText,
         unstagedText: marked.unstaged.join('\n').trim()
       };
     }
@@ -6592,8 +7221,11 @@ D. 选项四
     const knowledgeStart = lines.findIndex((line) => /^\s*#{1,2}\s+/.test(line));
     let knowledgeText = '';
     let questionText = '';
+    let examText = '';
     if (questionStart >= 0) {
-      const before = lines.slice(0, questionStart).join('\n').trim();
+      const auto = partitionExamSettingLines(lines.slice(0, questionStart));
+      examText = auto.examLines.join('\n').trim();
+      const before = auto.rest.join('\n').trim();
       if (before) {
         knowledgeText = before;
         questionText = lines.slice(questionStart).join('\n').trim();
@@ -6607,7 +7239,7 @@ D. 选项四
     } else {
       knowledgeText = source.trim();
     }
-    return { hasMarkers: false, knowledgeText, questionText, unstagedText: '' };
+    return { hasMarkers: false, knowledgeText, questionText, examText, unstagedText: '' };
   }
 
   function normalizeDuplicateText(value) {
@@ -6673,12 +7305,15 @@ D. 选项四
     const errors = [];
     let usedFallback = false;
     if (!source) {
-      return { knowledgeDrafts, questionDrafts, excludedQuestions, errors: ['请先粘贴文字或选择 .txt/.md 文件。'], usedFallback };
+      return { knowledgeDrafts, questionDrafts, excludedQuestions, examBlueprint: null, errors: ['请先粘贴文字或选择 .txt/.md 文件。'], usedFallback };
     }
     const split = splitImportSections(rawText);
+    const examBlueprint = split.examText ? parseExamBlueprint(split.examText) : null;
     if (split.hasMarkers) {
       if (!split.knowledgeText && !split.questionText) {
-        errors.push('检测到【知识点部分】/【题目部分】标记，但标记下没有可解析的内容。');
+        errors.push(split.examText
+          ? '已识别模拟考试规则，但还没有题目草稿；请把题目放在【题目部分】下，或在题库中继续补充题目。'
+          : '检测到【知识点部分】/【题目部分】标记，但标记下没有可解析的内容。');
       }
       if (split.unstagedText) {
         errors.push('标记之外有部分文字未归类，请把内容放到【知识点部分】或【题目部分】下面。');
@@ -6706,6 +7341,7 @@ D. 选项四
       knowledgeDrafts,
       questionDrafts,
       excludedQuestions,
+      examBlueprint,
       errors: Array.from(new Set(errors)).slice(0, 12),
       usedFallback
     };
@@ -6720,12 +7356,15 @@ D. 选项四
     const errors = [];
     let usedFallback = false;
     if (!source) {
-      return { knowledgeDrafts, questionDrafts, excludedQuestions, errors: ['请先粘贴文字或选择 .txt/.md 文件。'], usedFallback };
+      return { knowledgeDrafts, questionDrafts, excludedQuestions, examBlueprint: null, errors: ['请先粘贴文字或选择 .txt/.md 文件。'], usedFallback };
     }
     const split = splitImportSections(rawText);
+    const examBlueprint = split.examText ? parseExamBlueprint(split.examText) : null;
     if (split.hasMarkers) {
       if (!split.knowledgeText && !split.questionText) {
-        errors.push('检测到【知识点部分】/【题目部分】标记，但标记下没有可解析的内容。');
+        errors.push(split.examText
+          ? '已识别模拟考试规则，但还没有题目草稿；请把题目放在【题目部分】下，或在题库中继续补充题目。'
+          : '检测到【知识点部分】/【题目部分】标记，但标记下没有可解析的内容。');
       }
       if (split.unstagedText) {
         errors.push('标记之外有部分文字未归类，请把内容放到【知识点部分】或【题目部分】下面。');
@@ -6761,6 +7400,7 @@ D. 选项四
       knowledgeDrafts,
       questionDrafts,
       excludedQuestions,
+      examBlueprint,
       errors: Array.from(new Set(errors)).slice(0, 12),
       usedFallback
     };
@@ -6804,11 +7444,13 @@ D. 选项四
       state.questionDrafts = parsed.questionDrafts;
       state.errors = parsed.errors;
       state.excludedQuestions = {};
+      state.examBlueprint = parsed.examBlueprint || null;
       state.pages = { knowledge: 0, question: 0 };
     } else {
       state.knowledgeDrafts.push(...parsed.knowledgeDrafts);
       state.questionDrafts.push(...parsed.questionDrafts);
       state.errors = Array.from(new Set(state.errors.concat(parsed.errors))).slice(0, 12);
+      if (parsed.examBlueprint) state.examBlueprint = parsed.examBlueprint;
     }
     addExcludedQuestionCounts(state, parsed.excludedQuestions);
     refreshDraftDuplicateFlags(state, subject);
@@ -6822,6 +7464,7 @@ D. 选项四
       addedQuestions: parsed.questionDrafts.length,
       excludedQuestions: parsed.excludedQuestions.length,
       excludedSummary: excludedQuestionSummary(state),
+      examBlueprint: state.examBlueprint || null,
       errors: parsed.errors.slice(),
       invalidQuestions,
       duplicates,
@@ -6973,6 +7616,9 @@ D. 选项四
       <label class="field"><span>正文（可多行）</span>
         <textarea data-import-draft data-import-kind="knowledge" data-import-index="${index}" data-import-field="body" rows="4">${escapeHtml(draft.body)}</textarea>
       </label>
+      <label class="field"><span>重点词句（默认展示，可在入库前修改）</span>
+        <textarea data-import-draft data-import-kind="knowledge" data-import-index="${index}" data-import-field="keyContent" rows="3" placeholder="留空则从正文自动提炼；也可只保留考试最需要的定义、公式、结论和关键词。">${escapeHtml(draft.keyContent || '')}</textarea>
+      </label>
     </article>`;
   }
 
@@ -7036,6 +7682,9 @@ D. 选项四
     const excludedSummary = excludedQuestionSummary(state);
     if (excludedSummary) {
       alertsHtml += `<p class="import-auto-filter-note">已按本科目启用题型自动剔除不合规题目：${escapeHtml(excludedSummary)}。被剔除的题目不会出现在草稿中，也无需逐条取消勾选；其余题目可正常导入。</p>`;
+    }
+    if (state.examBlueprint) {
+      alertsHtml += `<div class="import-exam-blueprint"><strong>已识别模拟考试规则</strong><span>${escapeHtml(examBlueprintSummary(state.examBlueprint))}</span><small>确认导入这批题目后，规则会保存到当前科目，用于「模拟考试」自动组卷。</small></div>`;
     }
     const knowledgeDrafts = state.knowledgeDrafts;
     const questionDrafts = state.questionDrafts;
@@ -7133,6 +7782,8 @@ D. 选项四
       <p class="field-hint">把 DSH 整理出的 .txt/.md 文件拖进来，或直接粘贴其内容。一个文件可以只有知识点、只有题目，也可以同时包含两部分；应用会自动分流到资料库草稿和题库草稿，确认前不会改动现有数据。</p>
       <pre class="format-sample">${escapeHtml(COMPOSITE_FORMAT_SAMPLE)}</pre>
       <p class="field-hint">【知识点部分】下使用“# 章节名”“## ★★★ 知识点标题”和正文；【题目部分】下每道题以“=== 题型：… | 重要程度：… | 关联知识点：…”开头。只含其中一部分时可以直接省略另一个标记；未写标记但只含一种结构时也会自动识别。</p>
+      <p class="field-hint"><b>资料库重点速览：</b>资料库默认只显示考试最需要的重点词句和关键词。正文中可写“重点：…”“关键词：…”或“【重点】…【详细】…”明确指定；旧资料或未写标记时，会自动从正文提炼重点，完整正文仍保留在“查看详细内容”中。导入草稿里可修改重点词句，留空则自动提炼。</p>
+      <p class="field-hint"><b>模拟考试组卷规则（可选）：</b>在【模拟考试设置】标记下写“试卷名称：… / 考试时长：90分钟 / 总题数：50 / 单选题 20题、多选题 10题、判断题 10题”等内容，确认导入后会保存到当前科目。规定了题型则按题型组卷，未规定题型时自动从可用题型均衡组卷。</p>
       <p class="field-hint">判断题固定 A.正确 / B.错误；填空多个空用 | 分隔；简答、计算题无选项，解析即参考答案。当前科目启用题型：${subject.enabledTypes.map(typeLabel).join('、')}。</p>
       <p class="field-hint">题目关联知识点会自动匹配本科目资料库；同一批导入中勾选了新知识点时也会一并匹配。匹配不到会置空并提示。当前科目未启用或不支持的题型会<b>自动剔除并提示</b>，无需逐条取消勾选。草稿区按知识点和题目分区，每页显示 ${DRAFT_PAGE_SIZE} 条，可逐条编辑、删除；知识点可批量设置重要程度；与库内已有标题或题目重复的草稿会标出“疑似重复”并默认不勾选。</p>`;
   }
@@ -7329,7 +7980,18 @@ D. 选项四
       refreshImportSelectionUi();
     } else if (kind === 'knowledge') {
       if (field === 'importance') draft.importance = isValidImportance(target.value) ? Number(target.value) : 2;
-      else if (field === 'chapter' || field === 'title' || field === 'body') draft[field] = target.value;
+      else if (field === 'chapter' || field === 'title' || field === 'keyContent') draft[field] = target.value;
+      else if (field === 'body') {
+        const previousAuto = extractKnowledgeKeyContent(draft.body, draft.title);
+        draft.body = target.value;
+        const currentKey = String(draft.keyContent || '').trim();
+        if (!currentKey || currentKey === previousAuto.trim()) {
+          draft.keyContent = extractKnowledgeKeyContent(draft.body, draft.title);
+          const card = target.closest('[data-import-draft-card]');
+          const keyInput = card ? card.querySelector('[data-import-field="keyContent"]') : null;
+          if (keyInput) keyInput.value = draft.keyContent;
+        }
+      }
       if (field === 'title') refreshKnowledgeDuplicateUi(index);
     } else if (kind === 'question' && field === 'rawText') {
       draft.rawText = target.value;
@@ -7442,7 +8104,9 @@ D. 选项四
         if (!title) throw new Error(`第 ${index + 1} 条知识点草稿缺少标题，请补充或取消勾选。`);
         if (title.length > 120) throw new Error(`第 ${index + 1} 条知识点草稿的标题超过 120 个字，请缩短。`);
         if (!isValidImportance(importance)) throw new Error(`第 ${index + 1} 条知识点草稿的重要程度无效，请重新选择。`);
-        knowledgeValues.push({ chapter, title, importance, body: String(draft.body || '').replace(/\r\n?/g, '\n').trim() });
+        const keyContent = String(draft.keyContent || '').replace(/\r\n?/g, '\n').trim();
+        if (keyContent.length > 4000) throw new Error(`第 ${index + 1} 条知识点草稿的重点词句超过 4000 个字，请缩短或留空自动提炼。`);
+        knowledgeValues.push({ chapter, title, importance, body: String(draft.body || '').replace(/\r\n?/g, '\n').trim(), keyContent });
       });
       state.questionDrafts.forEach((draft, index) => {
         if (!draft.checked) return;
@@ -7471,6 +8135,7 @@ D. 选项四
     const oldUpdatedAt = subject.updatedAt;
     const oldChapterCount = subject.chapters.length;
     const oldQuestionCount = subject.questions.length;
+    const oldExamBlueprint = subject.examBlueprint ? cloneData(subject.examBlueprint) : null;
     const oldChapterSnapshots = subject.chapters.map((chapter) => ({ chapter, pointCount: chapter.points.length, updatedAt: chapter.updatedAt }));
     const rollback = () => {
       subject.questions.length = oldQuestionCount;
@@ -7479,6 +8144,7 @@ D. 选项四
         entry.chapter.updatedAt = entry.updatedAt;
       });
       subject.chapters.length = oldChapterCount;
+      subject.examBlueprint = oldExamBlueprint;
       subject.updatedAt = oldUpdatedAt;
     };
     try {
@@ -7493,6 +8159,7 @@ D. 选项四
           id: uid('kp'),
           title: item.title,
           body: item.body,
+          keyContent: item.keyContent || '',
           importance: item.importance,
           source: 'DSH 导入',
           tags: [],
@@ -7523,6 +8190,7 @@ D. 选项四
           updatedAt: timestamp
         });
       });
+      if (state.examBlueprint) subject.examBlueprint = normalizeExamBlueprint(cloneData(state.examBlueprint));
     } catch (error) {
       rollback();
       showImportMessage(error && error.message ? error.message : '确认导入时发生错误，现有数据未改动。', 'error');
@@ -7538,6 +8206,8 @@ D. 选项四
     }
     ui.importWorkbench = createImportWorkbenchState();
     ui.libraryFilters = defaultLibraryFilters();
+    ui.libraryDetailOpenAll = false;
+    ui.libraryDetailIds = new Set();
     ui.questionFilters = defaultQuestionFilters();
     ui.masked = new Set();
     ui.highlightPointId = null;
@@ -8054,9 +8724,11 @@ D. 选项四
 
   function renderQuestions(subject) {
     const stats = getSubjectStats(subject);
-    const practiceTabLabel = ui.practice.session ? (ui.practice.session.finished ? '练习结果' : '继续练习') : '开始练习';
+    const practiceTabLabel = ui.practice.session && !ui.practice.session.exam ? (ui.practice.session.finished ? '练习结果' : '继续练习') : '开始练习';
+    const examTabLabel = ui.practice.session && ui.practice.session.exam ? (ui.practice.session.finished ? '考试结果' : '继续考试') : '模拟考试';
     const tabs = [
       { key: 'practice', label: practiceTabLabel },
+      { key: 'exam', label: examTabLabel },
       { key: 'bank', label: '题库管理' },
       { key: 'import', label: '导入资料与题目' }
     ];
@@ -8065,7 +8737,7 @@ D. 选项四
         <div class="page-head__main">
           <p class="eyebrow">${escapeHtml(subject.name)}</p>
           <h1 class="page-title">题库与刷题</h1>
-          <p class="page-lead">每题提交后立即判分，答错会立即降为“待巩固”；连续答对 2 次自动变为“已掌握”。主观题提交后对照参考答案自评。</p>
+          <p class="page-lead">每题提交后立即判分，判分后可编辑答案重判；答错会立即降为“待巩固”，连续答对 2 次自动变为“已掌握”。主观题提交后对照参考答案自评。</p>
         </div>
         <div class="page-head__actions">
           <button type="button" class="btn btn-secondary" data-action="subject-settings">科目设置</button>
@@ -8088,6 +8760,8 @@ D. 选项四
       body.innerHTML = renderQuestionBankTab(subject);
     } else if (ui.questionTab === 'import') {
       body.innerHTML = renderQuestionImportTab(subject);
+    } else if (ui.questionTab === 'exam') {
+      body.innerHTML = renderExamArea(subject);
     } else {
       body.innerHTML = renderPracticeArea(subject);
     }
@@ -8598,6 +9272,7 @@ D. 选项四
 
         let resetSession = false;
         if (original && ui.practice.session && ui.practice.session.questionIds.includes(original.id)) {
+          clearExamClock();
           ui.practice.session = null;
           resetSession = true;
         }
@@ -8627,6 +9302,7 @@ D. 选项四
         if (index < 0) return;
         current.questions.splice(index, 1);
         if (ui.practice.session && ui.practice.session.questionIds.includes(questionId)) {
+          clearExamClock();
           ui.practice.session = null;
         }
         ui.wrongExpanded.delete(questionId);
@@ -8803,7 +9479,7 @@ D. 选项四
   }
 
   function createPracticeResult() {
-    return { phase: 'unanswered', selected: [], fillValues: [], userText: '', selfEval: null, outcome: null };
+    return { phase: 'unanswered', selected: [], fillValues: [], userText: '', selfEval: null, outcome: null, presented: false, previousStats: null };
   }
 
   function shuffleArray(list) {
@@ -8815,6 +9491,91 @@ D. 选项四
     return result;
   }
 
+  // ============================================================
+  // 模拟考试组卷：优先使用题库导入的题型规则；未规定时从可用题型均衡自动组卷。
+  // ============================================================
+  function getExamTypeCounts(pool) {
+    const counts = {};
+    (pool || []).forEach((question) => { counts[question.type] = (counts[question.type] || 0) + 1; });
+    return counts;
+  }
+
+  function allocateExamCounts(typeCounts, rawBlueprint, desiredTotal = 20) {
+    const bp = normalizeExamBlueprint(rawBlueprint);
+    const safeDesired = Number.isInteger(desiredTotal) && desiredTotal > 0 ? Math.min(500, desiredTotal) : 20;
+    const availableOf = (type) => Math.max(0, Number(typeCounts && typeCounts[type]) || 0);
+    const availableTypes = TYPES.map((item) => item.key).filter((type) => availableOf(type) > 0);
+    const rules = bp && bp.rules.length > 0
+      ? bp.rules.map((rule) => ({ type: rule.type, requested: Number.isInteger(rule.count) && rule.count > 0 ? rule.count : null, available: availableOf(rule.type) }))
+      : availableTypes.map((type) => ({ type, requested: null, available: availableOf(type) }));
+    const fixedRules = rules.filter((rule) => rule.requested !== null);
+    const openRules = rules.filter((rule) => rule.requested === null && rule.available > 0);
+    const fixedRequested = fixedRules.reduce((sum, rule) => sum + rule.requested, 0);
+    let targetTotal;
+    if (bp && bp.totalCount) targetTotal = Math.max(bp.totalCount, fixedRequested);
+    else if (fixedRequested > 0) targetTotal = fixedRequested + openRules.length;
+    else targetTotal = safeDesired;
+    const quotas = {};
+    rules.forEach((rule) => { quotas[rule.type] = 0; });
+    let planned = 0;
+    fixedRules.forEach((rule) => {
+      const take = Math.min(rule.requested, rule.available);
+      quotas[rule.type] = take;
+      planned += take;
+    });
+    // 余量只按“目标总题数 - 规定题数合计”计算，不用已生成题数倒推；
+    // 否则某个规定题型题库不足时，会把缺口错误地补成其他题型的额外题目。
+    let remaining = Math.max(0, targetTotal - fixedRequested);
+    openRules.forEach((rule) => {
+      if (remaining <= 0) return;
+      remaining -= 1;
+      if ((quotas[rule.type] || 0) < rule.available) { quotas[rule.type] += 1; planned += 1; }
+    });
+    // 有余量时只在题库规定/自动选出的题型范围内轮转分配，绝不混入未允许题型。
+    let progressed = true;
+    while (remaining > 0 && progressed) {
+      progressed = false;
+      for (const rule of rules) {
+        if (remaining <= 0) break;
+        if ((quotas[rule.type] || 0) < rule.available) { quotas[rule.type] += 1; planned += 1; remaining -= 1; progressed = true; }
+      }
+    }
+    const warnings = [];
+    fixedRules.forEach((rule) => {
+      if (rule.available < rule.requested) warnings.push(`${typeLabel(rule.type)}题不足：规定 ${rule.requested} 道，可用 ${rule.available} 道。`);
+    });
+    rules.forEach((rule) => {
+      if (rule.requested === null && rule.available === 0) warnings.push(`${typeLabel(rule.type)}题在题库中不可用，已跳过。`);
+    });
+    if (bp && bp.totalCount && bp.totalCount < fixedRequested) {
+      warnings.push(`总题数 ${bp.totalCount} 小于规定题型数量合计 ${fixedRequested}，已优先保留规定题型。`);
+    }
+    if (planned < targetTotal) warnings.push(`可用题目不足：计划组卷 ${targetTotal} 道，实际可生成 ${planned} 道。`);
+    return {
+      usedBlueprint: Boolean(bp && bp.rules.length > 0),
+      targetTotal,
+      actualTotal: planned,
+      quotas,
+      warnings,
+      groups: rules.map((rule) => ({ type: rule.type, requested: rule.requested, planned: quotas[rule.type] || 0, available: rule.available }))
+    };
+  }
+
+  function buildExamPaper(subject, pool, rawBlueprint, desiredTotal) {
+    const blueprint = normalizeExamBlueprint(rawBlueprint);
+    const allocation = allocateExamCounts(getExamTypeCounts(pool), blueprint, desiredTotal);
+    const usedIds = new Set();
+    const questionIds = [];
+    const groups = [];
+    allocation.groups.forEach((group) => {
+      const bucket = shuffleArray((pool || []).filter((question) => question.type === group.type && !usedIds.has(question.id)));
+      const chosen = bucket.slice(0, group.planned);
+      chosen.forEach((question) => { usedIds.add(question.id); questionIds.push(question.id); });
+      groups.push({ type: group.type, requested: group.requested, planned: group.planned, taken: chosen.length, available: group.available });
+    });
+    return { blueprint, allocation, questionIds, groups };
+  }
+
   function practiceHintText(subject, settings) {
     const typeSelection = getPracticePickerSelection(subject, 'type', settings);
     const chapterSelection = getPracticePickerSelection(subject, 'chapter', settings);
@@ -8824,16 +9585,26 @@ D. 选项四
     if (knowledgeSelection !== null && knowledgeSelection.length === 0) return '尚未选择知识点，请至少勾选一个知识点，或点击知识点选择器里的“全选”。';
     let eligible = getFilteredPracticeQuestions(subject, settings);
     if (settings.mode === 'exam') {
-      eligible = eligible.filter((question) => ['single', 'multiple', 'judge', 'fill', 'chem'].includes(question.type));
+      const allocation = allocateExamCounts(getExamTypeCounts(eligible), subject.examBlueprint, settings.count);
+      if (allocation.actualTotal === 0) return '当前条件下没有符合组卷要求的可用题目，请检查题库与导入的模拟考试规则。';
+      const source = allocation.usedBlueprint ? '按题库规定的题型' : '按可用题型均衡自动组卷';
+      const warning = allocation.warnings.length ? ` ${allocation.warnings[0]}` : '';
+      return `${source}：本次可生成 ${allocation.actualTotal} 道题（条件内共有 ${eligible.length} 道可用）。${warning}`;
     }
     if (eligible.length === 0) {
-      return settings.mode === 'exam' ? '当前条件下没有可用的客观题（单选/多选/判断/填空）。请调整筛选条件或先录入客观题。' : '当前条件下没有可用题目。请调整题型、重要程度、章节或知识点，或先到“题库管理”录入题目。';
+      return '当前条件下没有可用题目。请调整题型、重要程度、章节或知识点，或先到“题库管理”录入题目。';
     }
     if (!settings.countValid) {
       return `符合条件的题目有 ${eligible.length} 道；请输入 1 至 500 的整数作为本次题数。`;
     }
     const take = Math.min(settings.count, eligible.length);
-    return `符合条件的题目有 ${eligible.length} 道；本次将从符合条件的题目中${settings.order === 'random' ? '随机抽取' : '按题库顺序选取'} ${take} 道。`;
+    const counts = eligible.map((question) => Number(question.stats && question.stats.practiceCount) || 0);
+    const unseen = counts.filter((count) => count === 0).length;
+    const coverageText = unseen > 0 ? `尚有 ${unseen} 题从未考察` : '所选范围均已考察过';
+    const selectionText = settings.order === 'random'
+      ? `优先从考察次数最少的题目中随机抽取 ${take} 道（同次数内随机；全部轮完前不会重复已考察题目）`
+      : `按题库顺序优先选取考察次数最少的 ${take} 道（同次数内保持题库顺序）`;
+    return `符合条件的题目有 ${eligible.length} 道，${coverageText}；${selectionText}。`;
   }
 
   function readPracticeSettingsFromDom() {
@@ -9031,11 +9802,9 @@ D. 选项四
     if (!hint || !startButton || !subject) return;
     const settings = readPracticeSettingsFromDom();
     let eligible = getFilteredPracticeQuestions(subject, settings);
-    if (settings.mode === 'exam') {
-      eligible = eligible.filter((question) => ['single', 'multiple', 'judge', 'fill', 'chem'].includes(question.type));
-    }
     hint.textContent = practiceHintText(subject, settings);
-    startButton.disabled = eligible.length === 0 || !settings.countValid;
+    const examAllocation = settings.mode === 'exam' ? allocateExamCounts(getExamTypeCounts(eligible), subject.examBlueprint, settings.count) : null;
+    startButton.disabled = (examAllocation ? examAllocation.actualTotal === 0 : eligible.length === 0) || !settings.countValid;
   }
 
   function renderPracticeSetup(subject) {
@@ -9061,9 +9830,16 @@ D. 选项四
       count: countValue
     };
     let eligible = getFilteredPracticeQuestions(subject, settingsForHint);
-    if (settingsForHint.mode === 'exam') eligible = eligible.filter((question) => ['single', 'multiple', 'judge', 'fill', 'chem'].includes(question.type));
+    const examAllocation = settingsForHint.mode === 'exam' ? allocateExamCounts(getExamTypeCounts(eligible), subject.examBlueprint, settingsForHint.count) : null;
     const hint = practiceHintText(subject, settingsForHint);
-    const canStart = eligible.length > 0 && settingsForHint.countValid;
+    const canStart = (examAllocation ? examAllocation.actualTotal > 0 : eligible.length > 0) && settingsForHint.countValid;
+    const examSession = ui.practice.session && ui.practice.session.exam ? ui.practice.session : null;
+    const examSessionNotice = examSession
+      ? `<div class="practice-session-note">
+          <span>${examSession.finished ? '当前有一场已完成的模拟考试，可查看结果。' : '当前有一场未完成的模拟考试，可在“模拟考试”页继续；开始新的即时练习会替换这场考试。'}</span>
+          <button type="button" class="btn btn-secondary btn-small" data-action="resume-practice">${examSession.finished ? '查看考试结果' : '继续考试'}</button>
+        </div>`
+      : '';
 
     return `<section class="practice-setup" aria-label="刷题设置">
       <div class="setup-grid">
@@ -9086,11 +9862,12 @@ D. 选项四
           <div class="field"><span>练习模式</span>
             <div class="radio-row">
               <label><input type="radio" name="practiceMode" value="practice"${settings.mode !== 'exam' ? ' checked' : ''}><span>即时判分</span></label>
-              <label><input type="radio" name="practiceMode" value="exam"${settings.mode === 'exam' ? ' checked' : ''}><span>模拟测试（客观题，交卷统一判分）</span></label>
+              <label><input type="radio" name="practiceMode" value="exam"${settings.mode === 'exam' ? ' checked' : ''}><span>模拟考试（按题库规则组卷，交卷统一判分）</span></label>
             </div>
           </div>
         </div>
       </div>
+      ${examSessionNotice}
       <div class="setup-footer">
         <p id="practiceHint" class="practice-hint">${escapeHtml(hint)}</p>
         <button type="button" class="btn btn-primary" id="practiceStartButton" data-action="start-practice"${canStart ? '' : ' disabled'}>开始练习</button>
@@ -9098,22 +9875,174 @@ D. 选项四
     </section>`;
   }
 
+  function formatExamClock(seconds) {
+    const safe = Math.max(0, Math.floor(seconds || 0));
+    const minutes = Math.floor(safe / 60);
+    const rest = safe % 60;
+    return `${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`;
+  }
+
+  function getExamClockText(session) {
+    if (!session || !session.exam) return '';
+    const start = Number(session.startMs) || Date.parse(session.startedAt) || Date.now();
+    const elapsed = Math.max(0, Math.floor((Date.now() - start) / 1000));
+    if (session.durationSec) return `剩余 ${formatExamClock(Math.max(0, session.durationSec - elapsed))}`;
+    return `已用时 ${formatExamClock(elapsed)}`;
+  }
+
+  function clearExamClock() {
+    if (examClock) window.clearInterval(examClock);
+    examClock = null;
+  }
+
+  function startExamClock() {
+    clearExamClock();
+    const session = ui.practice.session;
+    if (!session || !session.exam) return;
+    const tick = () => {
+      const current = ui.practice.session;
+      if (!current || !current.exam || current.finished) { clearExamClock(); return; }
+      const timer = document.getElementById('examTimer');
+      if (timer) timer.textContent = getExamClockText(current);
+      if (current.durationSec) {
+        const start = Number(current.startMs) || Date.parse(current.startedAt) || Date.now();
+        if (Math.floor((Date.now() - start) / 1000) >= current.durationSec) {
+          clearExamClock();
+          showToast('考试时间到，已自动交卷。', 'info', 4500);
+          finishExam();
+        }
+      }
+    };
+    tick();
+    examClock = window.setInterval(tick, 1000);
+  }
+
+  function renderExamSetup(subject) {
+    const blueprint = normalizeExamBlueprint(subject.examBlueprint);
+    const pool = subject.questions.filter((question) => subject.enabledTypes.includes(question.type));
+    const desired = Number.isInteger(ui.examCount) && ui.examCount > 0 ? ui.examCount : 20;
+    const allocation = allocateExamCounts(getExamTypeCounts(pool), blueprint, desired);
+    const adjustable = !blueprint || (!blueprint.totalCount && !blueprint.rules.some((rule) => Number.isInteger(rule.count) && rule.count > 0));
+    const rows = allocation.groups.map((group) => `<tr>
+      <td>${typeLabel(group.type)}</td>
+      <td>${group.requested ? `${group.requested} 道` : '自动分配'}</td>
+      <td><strong>${group.planned}</strong> 道</td>
+      <td>${group.available} 道</td>
+    </tr>`).join('');
+    const warnings = allocation.warnings.map((warning) => `<li>${escapeHtml(warning)}</li>`).join('');
+    const hasBlueprintRules = allocation.usedBlueprint;
+    return `<section class="practice-setup exam-setup" aria-label="模拟考试设置">
+      <div class="exam-blueprint-head">
+        <div>
+          <p class="eyebrow">${hasBlueprintRules ? '按题库规定组卷' : '自动均衡组卷'}</p>
+          <h2>${escapeHtml(blueprint && blueprint.title ? blueprint.title : '模拟考试')}</h2>
+          <p class="field-hint">${escapeHtml(examBlueprintSummary(blueprint))}</p>
+        </div>
+        <div class="exam-summary-badges">
+          <span class="badge badge--brand">计划 ${allocation.actualTotal} 题</span>
+          ${blueprint && blueprint.durationMinutes ? `<span class="badge">${blueprint.durationMinutes} 分钟</span>` : ''}
+          ${hasBlueprintRules ? '<span class="badge">题库规则优先</span>' : '<span class="badge">未规定题型 · 自动生成</span>'}
+          ${blueprint ? '<button type="button" class="btn btn-ghost btn-small" data-action="clear-exam-blueprint">清除组卷规则</button>' : ''}
+        </div>
+      </div>
+      <div class="exam-plan-layout">
+        <div class="exam-plan-table-wrap">
+          ${rows ? `<table class="exam-plan-table">
+            <thead><tr><th>题型</th><th>题库规定</th><th>本次组卷</th><th>已启用题库</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>` : '<div class="practice-multi-empty">当前没有启用的可用题型，请先到题库录入题目或在科目设置启用题型。</div>'}
+        </div>
+        <div class="exam-plan-config">
+          ${adjustable ? `<label class="field" id="examCountField"><span>目标总题数</span>
+            <input type="number" id="examCount" min="1" max="500" step="1" value="${desired}" inputmode="numeric">
+            <small class="field-hint">题库未规定各题型数量时，按可用题型尽量均衡分配。</small>
+          </label>` : ''}
+          <div class="exam-rules-note">
+            <p><strong>交卷规则：</strong>客观题与结构式填空交卷后自动判分；简答、计算等主观题可对照参考答案自评。</p>
+            ${blueprint && blueprint.durationMinutes ? '<p><strong>限时规则：</strong>倒计时结束自动交卷。</p>' : '<p><strong>计时规则：</strong>记录本次用时，不设倒计时。</p>'}
+            <p><strong>作答规则：</strong>作答过程中可回看上一题和修改本题答案，交卷前不显示正确答案，也不更新掌握度。</p>
+          </div>
+          ${warnings ? `<div class="import-parse-errors exam-warnings"><strong>组卷提示</strong><ul class="error-list">${warnings}</ul></div>` : ''}
+          <p id="examHint" class="practice-hint">${allocation.actualTotal > 0 ? (hasBlueprintRules ? '将严格按题库规定的题型与数量组卷。' : '题库未规定题型，将自动从全部可用题型中均衡抽取。') : '当前没有可生成的题目，请先导入并启用题库。'}</p>
+          <button type="button" class="btn btn-primary" data-action="start-exam"${allocation.actualTotal === 0 ? ' disabled' : ''}>开始模拟考试（${allocation.actualTotal} 题）</button>
+          ${ui.practice.session && !ui.practice.session.exam && !ui.practice.session.finished ? '<p class="field-hint">开始模拟考试会替换当前未完成的即时练习。</p>' : ''}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function renderExamArea(subject) {
+    const session = ui.practice.session;
+    if (session && session.exam) {
+      if (session.finished) return renderPracticeSummary(subject, session);
+      return renderPracticeSession(subject, session);
+    }
+    return renderExamSetup(subject);
+  }
+
   function startPracticeSession(questionIds, options = {}) {
     if (!Array.isArray(questionIds) || questionIds.length === 0) return;
+    clearExamClock();
     ui.practice.session = {
       questionIds: questionIds.slice(),
       index: 0,
       results: questionIds.map(() => createPracticeResult()),
       source: options.source || 'practice',
       exam: options.mode === 'exam',
+      examTitle: options.examTitle || '',
+      examPlan: Array.isArray(options.examPlan) ? options.examPlan : [],
+      targetTotal: options.targetTotal || questionIds.length,
+      durationSec: Number.isFinite(options.durationSec) && options.durationSec > 0 ? options.durationSec : null,
+      startMs: Date.now(),
       startedAt: nowIso(),
       finished: false
     };
     ui.view = 'questions';
-    ui.questionTab = 'practice';
+    ui.questionTab = options.mode === 'exam' ? 'exam' : 'practice';
     ui.highlightPointId = null;
     saveUi();
     renderApp({ scrollTop: true });
+    if (options.mode === 'exam') startExamClock();
+  }
+
+  function selectPracticeQuestionsByCoverage(eligible, count, order) {
+    const ordered = order === 'random' ? shuffleArray(eligible) : eligible.slice();
+    // JS 稳定排序（现代浏览器）：考察次数升序；同次数保留打乱后的随机序或题库原顺序。
+    ordered.sort((a, b) => (Number(a.stats && a.stats.practiceCount) || 0) - (Number(b.stats && b.stats.practiceCount) || 0));
+    return ordered.slice(0, Math.min(count, ordered.length));
+  }
+
+  function startExamFromPool(subject, pool, desiredTotal) {
+    const paper = buildExamPaper(subject, pool, subject.examBlueprint, desiredTotal);
+    if (paper.questionIds.length === 0) {
+      showToast('当前没有符合模拟考试规则的可用题目。', 'info', 3600);
+      return false;
+    }
+    const bp = paper.blueprint || {};
+    startPracticeSession(paper.questionIds, {
+      source: 'exam',
+      mode: 'exam',
+      examTitle: bp.title || `${subject.name} · 模拟考试`,
+      examPlan: paper.groups,
+      targetTotal: paper.allocation.targetTotal,
+      durationSec: bp.durationMinutes ? bp.durationMinutes * 60 : null
+    });
+    return true;
+  }
+
+  function startExamFromSetup() {
+    const subject = getSubject();
+    if (!subject) return;
+    const countElement = document.getElementById('examCount');
+    const count = countElement ? Number(countElement.value) : ui.examCount;
+    if (!Number.isInteger(count) || count < 1 || count > 500) {
+      const hint = document.getElementById('examHint');
+      if (hint) hint.textContent = '目标题数请输入 1 至 500 的整数。';
+      return;
+    }
+    ui.examCount = count;
+    const pool = subject.questions.filter((question) => subject.enabledTypes.includes(question.type));
+    startExamFromPool(subject, pool, count);
   }
 
   function startPracticeFromSetup() {
@@ -9127,21 +10056,16 @@ D. 选项四
       if (countElement) countElement.focus();
       return;
     }
-    let eligible = getFilteredPracticeQuestions(subject, settings);
+    const eligible = getFilteredPracticeQuestions(subject, settings);
     if (settings.mode === 'exam') {
-      eligible = eligible.filter((question) => ['single', 'multiple', 'judge', 'fill', 'chem'].includes(question.type));
+      startExamFromPool(subject, eligible, settings.count);
+      return;
     }
     if (eligible.length === 0) {
       updatePracticeHint();
       return;
     }
-    const take = Math.min(settings.count, eligible.length);
-    let ids;
-    if (settings.order === 'random') {
-      ids = shuffleArray(eligible.map((question) => question.id)).slice(0, take);
-    } else {
-      ids = eligible.slice(0, take).map((question) => question.id);
-    }
+    const ids = selectPracticeQuestionsByCoverage(eligible, settings.count, settings.order).map((question) => question.id);
     startPracticeSession(ids, { source: 'practice', mode: settings.mode });
   }
 
@@ -9167,9 +10091,12 @@ D. 选项四
 
   function renderPracticeArea(subject) {
     const session = ui.practice.session;
+    // 即时练习页只显示即时练习；进行中的模拟考试在“模拟考试”页单独显示，避免考试答案或交卷状态混入练习流程。
+    if (session && session.exam) return renderPracticeSetup(subject);
     if (!session) return renderPracticeSetup(subject);
     const hasMissingQuestion = session.questionIds.some((id) => !findQuestion(subject, id));
     if (hasMissingQuestion) {
+      clearExamClock();
       ui.practice.session = null;
       return renderPracticeSetup(subject);
     }
@@ -9226,7 +10153,7 @@ D. 选项四
     if (question.type === 'fill' || question.type === 'chem') {
       const isChemQuestion = question.type === 'chem';
       const parsed = parseFillAnswer(question.answer);
-      const values = (graded || answered) ? (result.fillValues || []) : [];
+      const values = result.fillValues || [];
       const correctFlags = graded && Array.isArray(result.fillCorrect) ? result.fillCorrect : [];
       const fields = parsed.groups.map((group, index) => {
         const value = values[index] || '';
@@ -9243,12 +10170,14 @@ D. 选项四
     }
     const isDisabled = result.phase !== 'unanswered';
     return `<div class="subjective-area field">
-      <label for="practiceSubjectiveInput">我的作答（可选，仅用于自测，不参与自动判分）</label>
-      <textarea id="practiceSubjectiveInput" rows="5" placeholder="可以先在这里写下思路或答案，再提交对照参考答案。"${isDisabled ? ' disabled' : ''}>${escapeHtml(result.userText || '')}</textarea>
+      <label for="practiceSubjectiveInput">${isExam ? '我的作答（交卷后统一对照参考答案自评）' : '我的作答（可选，用于自测，不参与自动判分）'}</label>
+      <textarea id="practiceSubjectiveInput" rows="5" placeholder="${isExam ? '写下你的答案或解题步骤，交卷后对照参考答案自评。' : '可以先在这里写下思路或答案，再提交对照参考答案。'}"${isDisabled ? ' disabled' : ''}>${escapeHtml(result.userText || '')}</textarea>
     </div>`;
   }
 
   function renderPracticeFeedback(subject, question, result) {
+    // 模拟考试进行中不显示答案、解析和自评入口；交卷后的主观题自评统一放在结果页。
+    if (ui.practice.session && ui.practice.session.exam) return '';
     const isSubjective = question.type === 'short' || question.type === 'calc';
     const stats = question.stats || createDefaultStats();
     const statusMeta = getStatusMeta(question);
@@ -9303,6 +10232,10 @@ D. 选项四
     const question = findQuestion(subject, session.questionIds[index]);
     const result = session.results[index];
     if (!question || !result) return renderPracticeSetup(subject);
+    if (!result.presented) {
+      result.presented = true;
+      if (!session.exam) markPracticeQuestionPresented(question);
+    }
     const completed = session.results.filter((item) => item.phase === 'done' || item.phase === 'answered').length;
     const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
     const imp = importanceMeta(question.importance);
@@ -9316,6 +10249,9 @@ D. 选项四
     const isSubjective = question.type === 'short' || question.type === 'calc';
     const submitLabel = isExam ? (index === total - 1 ? '交卷并查看结果' : '下一题') : (isSubjective ? '提交并查看参考答案' : '提交答案');
     const nextLabel = index === total - 1 ? '查看本次结果' : '下一题';
+    const editAnswerBtn = isExam ? '' : '<button type="button" class="btn btn-secondary" data-action="practice-edit-answer" title="修改你的作答并重新判分">编辑答案</button>';
+    const examEditAnswerBtn = isExam ? '<button type="button" class="btn btn-secondary" data-action="practice-edit-answer" title="修改本题作答，交卷前不会判分">编辑答案</button>' : '';
+    const editKeyBtn = isExam ? '' : '<button type="button" class="btn btn-ghost btn-small" data-action="practice-edit-key" title="修改本题的标准答案、解析或题干">编辑标准答案</button>';
 
     let actionHtml = '';
     if (unsubmitted) {
@@ -9324,7 +10260,7 @@ D. 选项四
       actionHtml = `<div class="practice-actions">
         <div class="practice-actions__group">
           <button type="button" class="btn btn-secondary" data-action="practice-prev"${index === 0 ? ' disabled' : ''}>上一题</button>
-          <button type="button" class="btn btn-secondary" data-action="exit-practice">退出练习</button>
+          <button type="button" class="btn btn-secondary" data-action="exit-practice">${isExam ? '退出考试' : '退出练习'}</button>
         </div>
         <div class="practice-actions__group">
           ${dontKnowBtn}${examFinishBtn}
@@ -9335,17 +10271,18 @@ D. 选项四
       actionHtml = `<div class="practice-actions">
         <div class="practice-actions__group">
           <button type="button" class="btn btn-secondary" data-action="practice-prev"${index === 0 ? ' disabled' : ''}>上一题</button>
-          <button type="button" class="btn btn-secondary" data-action="exit-practice">退出练习</button>
+          <button type="button" class="btn btn-secondary" data-action="exit-practice">${isExam ? '退出考试' : '退出练习'}</button>
         </div>
-        <div class="practice-actions__group"><span class="muted">请先在下方完成自评</span></div>
+        <div class="practice-actions__group"><span class="muted">请先在下方完成自评</span>${editAnswerBtn}</div>
       </div>`;
     } else if (answered && isExam) {
       actionHtml = `<div class="practice-actions">
         <div class="practice-actions__group">
           <button type="button" class="btn btn-secondary" data-action="practice-prev"${index === 0 ? ' disabled' : ''}>上一题</button>
-          <button type="button" class="btn btn-secondary" data-action="exit-practice">退出练习</button>
+          <button type="button" class="btn btn-secondary" data-action="exit-practice">${isExam ? '退出考试' : '退出练习'}</button>
         </div>
         <div class="practice-actions__group">
+          ${examEditAnswerBtn}
           <button type="button" class="btn btn-secondary" data-action="practice-exam-finish">交卷</button>
           <button type="button" class="btn btn-primary" data-action="practice-exam-next">${index === total - 1 ? '交卷并查看结果' : '下一题'}</button>
         </div>
@@ -9354,9 +10291,10 @@ D. 选项四
       actionHtml = `<div class="practice-actions">
         <div class="practice-actions__group">
           <button type="button" class="btn btn-secondary" data-action="practice-prev"${index === 0 ? ' disabled' : ''}>上一题</button>
-          <button type="button" class="btn btn-secondary" data-action="exit-practice">退出练习</button>
+          <button type="button" class="btn btn-secondary" data-action="exit-practice">${isExam ? '退出考试' : '退出练习'}</button>
         </div>
         <div class="practice-actions__group">
+          ${editAnswerBtn}${editKeyBtn}
           <button type="button" class="btn btn-primary" data-action="practice-next">${nextLabel}</button>
         </div>
       </div>`;
@@ -9364,8 +10302,11 @@ D. 选项四
 
     return `<div class="practice-shell" aria-label="练习进行中">
       <div class="practice-head">
-        <h2>${session.source === 'wrongbook' ? '错题重做' : '专项练习'}</h2>
-        <span class="practice-progress">第 ${index + 1} / ${total} 题，已完成 ${completed} 题</span>
+        <h2>${session.exam ? escapeHtml(session.examTitle || '模拟考试') : (session.source === 'wrongbook' ? '错题重做' : '专项练习')}</h2>
+        <div class="practice-head__status">
+          <span class="practice-progress">第 ${index + 1} / ${total} 题，已完成 ${completed} 题</span>
+          ${session.exam ? `<span class="exam-timer" id="examTimer">${escapeHtml(getExamClockText(session))}</span>` : ''}
+        </div>
       </div>
       <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width: ${progressPercent}%"></div></div>
       <article class="practice-card">
@@ -9388,29 +10329,49 @@ D. 选项四
 
   function renderPracticeSummary(subject, session) {
     const total = session.questionIds.length;
-    const entries = session.questionIds.map((id, index) => ({ question: findQuestion(subject, id), result: session.results[index] })).filter((item) => item.question && item.result);
+    const entries = session.questionIds.map((id, index) => ({ question: findQuestion(subject, id), result: session.results[index], index })).filter((item) => item.question && item.result);
     const right = entries.filter((item) => item.result.outcome === true).length;
     const wrong = entries.filter((item) => item.result.outcome === false).length;
+    const pendingEntries = entries.filter((item) => item.result.phase === 'self-pending' || item.result.outcome === null);
     const wrongEntries = entries.filter((item) => item.result.outcome === false);
     const wrongList = wrongEntries.length > 0
       ? `<ol class="summary-list">${wrongEntries.map((item) => `<li>${typeLabel(item.question.type)}：${escapeHtml(truncateText(item.question.stem.replace(/\s+/g, ' '), 72))}（当前累计答错 ${item.question.stats ? item.question.stats.wrongCount : 0} 次）</li>`).join('')}</ol>`
-      : '<p class="summary-lead">本次没有需要重做的题目，可以继续下一组练习。</p>';
+      : `<p class="summary-lead">${session.exam ? '目前没有已判定答错或自评未会的题目。' : '本次没有需要重做的题目，可以继续下一组练习。'}</p>`;
+    const pendingHtml = pendingEntries.length > 0 ? `<div class="exam-self-eval-list">
+      <h3 class="section-title">主观题自评（${pendingEntries.length} 道待评）</h3>
+      <p class="field-hint">简答、计算等主观题不自动判分。请对照参考答案自评“我会了 / 还不会”，自评后才更新掌握度并计入本次得分。</p>
+      ${pendingEntries.map((item) => `<article class="exam-self-eval-item">
+        <h4>${typeLabel(item.question.type)}：${escapeHtml(truncateText(item.question.stem.replace(/\s+/g, ' '), 150))}</h4>
+        <div class="exam-self-eval-answer"><strong>我的作答</strong><p>${escapeHtml(item.result.userText || '（未作答）')}</p></div>
+        <div class="exam-self-eval-answer"><strong>参考答案</strong><p>${escapeHtml(item.question.explanation || '暂无参考答案')}</p></div>
+        <div class="practice-actions__group">
+          <button type="button" class="btn btn-primary btn-small" data-action="exam-self-eval" data-index="${item.index}" data-eval="know">我会了</button>
+          <button type="button" class="btn btn-secondary btn-small" data-action="exam-self-eval" data-index="${item.index}" data-eval="not-yet">还不会</button>
+        </div>
+      </article>`).join('')}
+    </div>` : '';
+    const planHtml = session.exam && Array.isArray(session.examPlan) && session.examPlan.length > 0
+      ? `<p class="summary-lead">组卷构成：${session.examPlan.filter((group) => group.taken > 0).map((group) => `${typeLabel(group.type)} ${group.taken} 道`).join('、')}。本次用时 ${formatExamClock(Math.round((Number(session.elapsedSec) || Math.max(0, (Date.now() - (Number(session.startMs) || Date.now())) / 1000))))}。</p>`
+      : '';
     const backButton = session.source === 'wrongbook'
       ? '<button type="button" class="btn btn-secondary" data-action="set-view" data-view="wrong">返回错题本</button>'
       : '<button type="button" class="btn btn-secondary" data-action="question-tab" data-tab="bank">返回题库管理</button>';
-    return `<section class="result-summary" aria-label="本次练习结果">
-      <p class="eyebrow">练习结果</p>
-      <h2>${session.exam ? '模拟测试完成' : (session.source === 'wrongbook' ? '错题重做完成' : '本次练习完成')}</h2>
-      <p class="summary-lead">本次共完成 ${entries.length} 道题。“我会了”与自动判分答对都按答对记录；答错、点“不会”或自评“还不会”会立即进入待巩固状态。</p>
+    return `<section class="result-summary" aria-label="${session.exam ? '本次模拟考试结果' : '本次练习结果'}">
+      <p class="eyebrow">${session.exam ? '模拟考试结果' : '练习结果'}</p>
+      <h2>${session.exam ? escapeHtml(session.examTitle || '模拟考试完成') : (session.source === 'wrongbook' ? '错题重做完成' : '本次练习完成')}</h2>
+      <p class="summary-lead">本次共 ${entries.length} 道题，已评 ${right + wrong} 道${pendingEntries.length ? `，待自评 ${pendingEntries.length} 道` : ''}。“我会了”与自动判分答对都按答对记录；答错、点“不会”或自评“还不会”会立即进入待巩固状态。</p>
+      ${planHtml}
       <div class="summary-stats">
         <div class="summary-stat"><strong>${total}</strong><span>本次题数</span></div>
         <div class="summary-stat"><strong>${right}</strong><span>答对或自评已会</span></div>
         <div class="summary-stat"><strong>${wrong}</strong><span>答错或自评未会</span></div>
+        ${pendingEntries.length ? `<div class="summary-stat"><strong>${pendingEntries.length}</strong><span>待自评主观题</span></div>` : ''}
       </div>
+      ${pendingHtml}
       <h3 class="section-title">${wrongEntries.length > 0 ? '需要继续巩固的题目' : '本次结果'}</h3>
       ${wrongList}
       <div class="summary-actions">
-        <button type="button" class="btn btn-primary" data-action="go-practice-setup">再练一组</button>
+        <button type="button" class="btn btn-primary" data-action="${session.exam ? 'go-exam-setup' : 'go-practice-setup'}">${session.exam ? '再考一场' : '再练一组'}</button>
         <button type="button" class="btn btn-secondary" data-action="practice-restart-same">重做本次</button>
         ${backButton}
       </div>
@@ -9422,6 +10383,61 @@ D. 选项四
     if (!element) return;
     element.textContent = message || '';
     element.hidden = !message;
+  }
+
+  function markPracticeQuestionPresented(question) {
+    if (!question) return;
+    const stats = question.stats || (question.stats = createDefaultStats());
+    stats.practiceCount = (Number(stats.practiceCount) || 0) + 1;
+    stats.lastPracticedAt = nowIso();
+    touchSubject(getSubject());
+    saveState();
+  }
+
+  function gradeQuestionAttempt(question, result, correct) {
+    if (result && !result.previousStats) result.previousStats = cloneData(question.stats || createDefaultStats());
+    recordAnswerAttempt(question, correct);
+  }
+
+  function editPracticeAnswer() {
+    const context = getPracticeContext();
+    if (!context) return;
+    const { session, question, result } = context;
+    if (session.exam) {
+      if (session.finished || result.phase !== 'answered') return;
+      result.phase = 'unanswered';
+      showPracticeError('');
+      renderApp({ keepScroll: true });
+      window.requestAnimationFrame(() => {
+        const focusTarget = document.querySelector('.practice-card input:not([disabled]), .practice-card textarea:not([disabled])');
+        if (focusTarget) focusTarget.focus({ preventScroll: true });
+      });
+      return;
+    }
+    if (!['done', 'self-pending'].includes(result.phase)) return;
+    if (result.previousStats) {
+      question.stats = normalizeStats(result.previousStats);
+      touchSubject(getSubject());
+      saveState();
+    }
+    result.previousStats = null;
+    result.phase = 'unanswered';
+    result.outcome = null;
+    result.selfEval = null;
+    result.dontKnow = false;
+    result.fillCorrect = [];
+    showPracticeError('');
+    renderApp({ keepScroll: true });
+    window.requestAnimationFrame(() => {
+      const focusTarget = document.querySelector('.practice-card input:not([disabled]), .practice-card textarea:not([disabled])');
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+    });
+  }
+
+  function editCurrentPracticeQuestionKey() {
+    const context = getPracticeContext();
+    if (!context || context.session.exam) return;
+    openQuestionForm(context.question.id);
   }
 
   // 每道题的掌握度状态变化全部集中在这里：
@@ -9446,7 +10462,7 @@ D. 选项四
     saveState();
   }
 
-  // 模拟测试：记录当前作答（不判分），自动前进或交卷
+  // 模拟考试：记录当前作答（不判分），自动前进或交卷
   function submitExamAnswer(context) {
     const { session, index, question, result } = context;
     if (question.type === 'single' || question.type === 'multiple' || question.type === 'judge') {
@@ -9470,6 +10486,15 @@ D. 选项四
         return;
       }
       result.fillValues = values;
+    } else {
+      const textarea = document.getElementById('practiceSubjectiveInput');
+      const value = textarea ? textarea.value || '' : result.userText || '';
+      if (!value.trim()) {
+        showPracticeError('请输入本题答案；如果暂时不会，可以直接交卷，未作答题目按答错处理。');
+        if (textarea) textarea.focus();
+        return;
+      }
+      result.userText = value;
     }
     result.phase = 'answered';
     session.results[index] = result;
@@ -9487,10 +10512,24 @@ D. 选项四
     const subject = getSubject();
     const session = ui.practice.session;
     if (!subject || !session || !session.exam || session.finished) return;
+    clearExamClock();
     session.questionIds.forEach((id, index) => {
       const question = findQuestion(subject, id);
       const result = session.results[index];
       if (!question || !result) return;
+      if (question.type === 'short' || question.type === 'calc') {
+        if (result.phase === 'answered' || String(result.userText || '').trim()) {
+          result.phase = 'self-pending';
+          result.outcome = null;
+          result.selfEval = null;
+        } else {
+          result.outcome = false;
+          result.phase = 'done';
+          result.dontKnow = true;
+          gradeQuestionAttempt(question, result, false);
+        }
+        return;
+      }
       let correct = false;
       if (question.type === 'single' || question.type === 'judge') {
         correct = (result.selected[0] || '') === question.answer;
@@ -9505,10 +10544,27 @@ D. 选项四
       }
       result.outcome = correct;
       result.phase = 'done';
-      recordAnswerAttempt(question, correct);
+      gradeQuestionAttempt(question, result, correct);
     });
+    session.elapsedSec = Math.max(0, Math.round((Date.now() - (Number(session.startMs) || Date.now())) / 1000));
     session.finished = true;
     renderApp({ scrollTop: true });
+  }
+
+  function selfEvaluateExamQuestion(index, evaluation) {
+    const subject = getSubject();
+    const session = ui.practice.session;
+    if (!subject || !session || !session.exam || !session.finished) return;
+    const question = findQuestion(subject, session.questionIds[index]);
+    const result = session.results[index];
+    if (!question || !result || result.phase !== 'self-pending') return;
+    if (question.type !== 'short' && question.type !== 'calc') return;
+    const known = evaluation === 'know';
+    result.selfEval = known ? 'know' : 'not-yet';
+    result.outcome = known;
+    result.phase = 'done';
+    gradeQuestionAttempt(question, result, known);
+    renderApp({ keepScroll: true });
   }
 
   function practiceExamNext() {
@@ -9566,7 +10622,7 @@ D. 选项四
       result.fillCorrect = flags;
       result.outcome = correct;
       result.phase = 'done';
-      recordAnswerAttempt(question, correct);
+      gradeQuestionAttempt(question, result, correct);
       renderApp({ keepScroll: true });
       return;
     }
@@ -9588,7 +10644,7 @@ D. 选项四
     }
     result.outcome = correct;
     result.phase = 'done';
-    recordAnswerAttempt(question, correct);
+    gradeQuestionAttempt(question, result, correct);
     renderApp({ keepScroll: true });
   }
 
@@ -9605,7 +10661,7 @@ D. 选项四
     result.outcome = false;
     result.phase = 'done';
     session.results[index] = result;
-    recordAnswerAttempt(question, false);
+    gradeQuestionAttempt(question, result, false);
     showPracticeError('');
     renderApp({ keepScroll: true });
   }
@@ -9621,7 +10677,7 @@ D. 选项四
     result.outcome = known;
     result.phase = 'done';
     session.results[index] = result;
-    recordAnswerAttempt(question, known);
+    gradeQuestionAttempt(question, result, known);
     renderApp({ keepScroll: true });
   }
 
@@ -9649,13 +10705,17 @@ D. 选项四
 
   function exitPracticeRequest() {
     if (!ui.practice.session) return;
+    const isExam = ui.practice.session.exam === true;
     openConfirm({
-      title: '退出本次练习',
-      message: '已提交的作答和掌握度已经保存；尚未提交的作答不会保留。确定退出本次练习吗？',
-      confirmText: '退出练习',
-      cancelText: '继续练习',
+      title: isExam ? '退出本次考试' : '退出本次练习',
+      message: isExam
+        ? '已作答的内容和已判分的掌握度已经保存；尚未提交的作答不会保留，退出后本次考试不能续考。确定退出本次考试吗？'
+        : '已提交的作答和掌握度已经保存；尚未提交的作答不会保留。确定退出本次练习吗？',
+      confirmText: isExam ? '退出考试' : '退出练习',
+      cancelText: isExam ? '继续考试' : '继续练习',
       danger: false,
       onConfirm: () => {
+        clearExamClock();
         ui.practice.session = null;
         renderApp({ scrollTop: true });
       }
@@ -9665,26 +10725,64 @@ D. 选项四
   function restartSamePractice() {
     const session = ui.practice.session;
     if (!session) return;
+    clearExamClock();
     session.index = 0;
     session.finished = false;
     session.results = session.questionIds.map(() => createPracticeResult());
+    if (session.exam) {
+      session.startMs = Date.now();
+      session.startedAt = nowIso();
+      session.elapsedSec = 0;
+    }
     renderApp({ scrollTop: true });
+    if (session.exam) startExamClock();
   }
 
   function goPracticeSetup() {
+    clearExamClock();
     ui.practice.session = null;
     ui.questionTab = 'practice';
     ui.view = 'questions';
     renderApp({ scrollTop: true });
   }
 
-  function resumePractice() {
-    if (!ui.practice.session) return;
+  function goExamSetup() {
+    clearExamClock();
+    ui.practice.session = null;
+    ui.questionTab = 'exam';
     ui.view = 'questions';
-    ui.questionTab = 'practice';
+    saveUi();
+    renderApp({ scrollTop: true });
+  }
+
+  function clearExamBlueprintRequest() {
+    const subject = getSubject();
+    if (!subject || !subject.examBlueprint) return;
+    openConfirm({
+      title: '清除组卷规则',
+      message: '清除后不再按题库规定的题型和题量组卷，改为从全部可用题型自动均衡生成。确定清除吗？',
+      confirmText: '清除规则',
+      cancelText: '保留规则',
+      danger: false,
+      onConfirm: () => {
+        subject.examBlueprint = null;
+        touchSubject(subject);
+        saveState();
+        renderApp({ keepScroll: true });
+        showToast('已清除模拟考试组卷规则，之后将自动均衡组卷。', 'info', 3600);
+      }
+    });
+  }
+
+  function resumePractice() {
+    const session = ui.practice.session;
+    if (!session) return;
+    ui.view = 'questions';
+    ui.questionTab = session.exam ? 'exam' : 'practice';
     ui.highlightPointId = null;
     saveUi();
     renderApp({ scrollTop: true });
+    if (session.exam && !session.finished && !examClock) startExamClock();
   }
 
   function jumpToKnowledge(pointId) {
@@ -9699,6 +10797,7 @@ D. 选项四
     ui.libraryFilters = defaultLibraryFilters();
     ui.libraryPage = 0;
     ui.masked.delete(pointId);
+    ui.libraryDetailIds.add(pointId);
     ui.highlightPointId = pointId;
     closeModal(false);
     saveUi();
@@ -9970,7 +11069,7 @@ D. 选项四
       if (!parsed || typeof parsed !== 'object' || parsed.app !== 'study-library' || !parsed.subject) {
         throw new Error('这不是本应用导出的科目备份文件，缺少必要的备份标识。');
       }
-      if (![1, APP_VERSION].includes(Number(parsed.schemaVersion))) {
+      if (![1, 2, 3, APP_VERSION].includes(Number(parsed.schemaVersion))) {
         throw new Error('这个备份的版本与当前应用不一致，无法导入。');
       }
       let incoming;
@@ -10435,6 +11534,17 @@ D. 选项四
       case 'toggle-mask':
         togglePointMask(target.dataset.pointId || '');
         break;
+      case 'toggle-library-detail':
+        ui.libraryDetailOpenAll = !ui.libraryDetailOpenAll;
+        renderApp({ keepScroll: true });
+        break;
+      case 'toggle-point-detail': {
+        const pointId = target.dataset.pointId || '';
+        if (ui.libraryDetailIds.has(pointId)) ui.libraryDetailIds.delete(pointId);
+        else ui.libraryDetailIds.add(pointId);
+        renderApp({ keepScroll: true });
+        break;
+      }
       case 'mask-all':
         maskAllVisible();
         break;
@@ -10562,6 +11672,9 @@ D. 选项四
       case 'start-practice':
         startPracticeFromSetup();
         break;
+      case 'start-exam':
+        startExamFromSetup();
+        break;
       case 'practice-picker-all':
       case 'practice-picker-none': {
         const kind = ['type', 'chapter', 'knowledge'].includes(target.dataset.kind) ? target.dataset.kind : '';
@@ -10582,6 +11695,15 @@ D. 选项四
       case 'practice-self-eval':
         selfEvaluatePractice(target.dataset.eval === 'know' ? 'know' : 'not-yet');
         break;
+      case 'practice-edit-answer':
+        editPracticeAnswer();
+        break;
+      case 'practice-edit-key':
+        editCurrentPracticeQuestionKey();
+        break;
+      case 'exam-self-eval':
+        selfEvaluateExamQuestion(Number(target.dataset.index), target.dataset.eval === 'know' ? 'know' : 'not-yet');
+        break;
       case 'practice-next':
         practiceGoNext();
         break;
@@ -10599,6 +11721,12 @@ D. 选项四
         break;
       case 'go-practice-setup':
         goPracticeSetup();
+        break;
+      case 'go-exam-setup':
+        goExamSetup();
+        break;
+      case 'clear-exam-blueprint':
+        clearExamBlueprintRequest();
         break;
       case 'practice-restart-same':
         restartSamePractice();
@@ -10681,6 +11809,14 @@ D. 选项四
       ui.libraryFilters.sort = target.value;
       ui.libraryPage = 0;
       renderApp({ keepScroll: true });
+      return;
+    }
+    if (target.id === 'examCount') {
+      const value = Number(target.value);
+      if (Number.isInteger(value) && value >= 1 && value <= 500) {
+        ui.examCount = value;
+        renderApp({ keepScroll: true, focusSelector: '#examCount' });
+      }
       return;
     }
     if (target.matches('input[name="practiceTypeSelection"], input[name="practiceChapterSelection"], input[name="practiceKnowledgeSelection"]')) {
