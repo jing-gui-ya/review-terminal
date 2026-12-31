@@ -2096,6 +2096,60 @@ fieldset.field {
   -webkit-text-fill-color: var(--ink);
 }
 
+.practice-table-wrap {
+  margin: 0 0 15px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.question-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.question-table th,
+.question-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.question-table th {
+  background: var(--surface-muted);
+  color: var(--muted-strong);
+  font-weight: 600;
+}
+
+.table-fill-input {
+  display: inline-block;
+  width: auto;
+  min-width: 92px;
+  max-width: 190px;
+  min-height: 34px;
+  margin: 2px 3px;
+  padding: 4px 7px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.practice-table-empty {
+  margin-bottom: 12px;
+  padding: 12px 13px;
+  border: 1px dashed var(--bad-line);
+  background: var(--bad-bg);
+  color: var(--bad);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 /* 化学式、反应式、二维结构式与解析标注 */
 .chem-input-preview {
   margin-top: 12px;
@@ -4426,7 +4480,7 @@ body.is-printing .toast-region {
 
   const STORAGE_KEY = 'study_data_v1';
   const UI_KEY = 'study_ui_v1';
-  const APP_VERSION = 5;
+  const APP_VERSION = 6;
   const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
   const ASYNC_PARSE_THRESHOLD = 120000;
   const DRAFT_PAGE_SIZE = 20;
@@ -4441,7 +4495,8 @@ body.is-printing .toast-region {
     { key: 'fill', label: '填空' },
     { key: 'short', label: '简答' },
     { key: 'calc', label: '计算题' },
-    { key: 'chem', label: '结构式填空' }
+    { key: 'chem', label: '结构式填空' },
+    { key: 'table', label: '填表题' }
   ]);
   const TYPE_MAP = Object.fromEntries(TYPES.map((item) => [item.key, item]));
   const ALL_TYPE_KEYS = TYPES.map((item) => item.key);
@@ -4675,6 +4730,101 @@ D. 选项四
     return String(answer || '').split(/[|｜]/).map((part) => part.trim());
   }
 
+  // 填表题：表格用二维数组保存，单元格中的 ____ / {{1}} / ＿ 表示需要填写的空。
+  function getTableBlankPattern() {
+    return /(?:_{4,}|＿{4,}|\{\{\d*\}\})/g;
+  }
+
+  function normalizeQuestionTable(rawTable) {
+    if (!Array.isArray(rawTable) || rawTable.length === 0) return null;
+    const rows = [];
+    rawTable.forEach((row) => {
+      if (!Array.isArray(row)) return;
+      rows.push(row.map((cell) => String(cell == null ? '' : cell).trim()));
+    });
+    if (rows.length === 0 || rows.length > 40) return null;
+    const colCount = Math.max(...rows.map((row) => row.length));
+    if (colCount === 0 || colCount > 16) return null;
+    return rows.map((row) => {
+      const cells = row.slice(0, colCount);
+      while (cells.length < colCount) cells.push('');
+      return cells;
+    });
+  }
+
+  function countTableBlanks(table) {
+    let count = 0;
+    (Array.isArray(table) ? table : []).forEach((row) => {
+      (Array.isArray(row) ? row : []).forEach((cell) => {
+        const matches = String(cell || '').match(getTableBlankPattern());
+        if (matches) count += matches.length;
+      });
+    });
+    return count;
+  }
+
+  function parseMarkdownTableRow(line) {
+    const trimmed = String(line || '').trim();
+    if (!trimmed.includes('|')) return null;
+    let content = trimmed;
+    if (content.startsWith('|')) content = content.slice(1);
+    if (content.endsWith('|')) content = content.slice(0, -1);
+    return content.split('|').map((cell) => cell.trim());
+  }
+
+  function isMarkdownTableSeparator(cells) {
+    return Array.isArray(cells) && cells.length > 0
+      && cells.every((cell) => /^:?-{2,}:?$/.test(String(cell).replace(/\s+/g, '')));
+  }
+
+  function extractMarkdownTableFromLines(lines) {
+    const sourceLines = Array.isArray(lines) ? lines : [];
+    let start = -1;
+    let end = -1;
+    let tableLines = [];
+    for (let index = 0; index < sourceLines.length; index += 1) {
+      if (!/^\s*\|.*\|\s*$/.test(sourceLines[index])) continue;
+      let cursor = index;
+      const run = [];
+      while (cursor < sourceLines.length && /^\s*\|.*\|\s*$/.test(sourceLines[cursor])) {
+        run.push(sourceLines[cursor]);
+        cursor += 1;
+      }
+      if (run.length >= 2) {
+        start = index;
+        end = cursor;
+        tableLines = run;
+        break;
+      }
+      index = cursor - 1;
+    }
+    if (start < 0) return { stemLines: sourceLines.slice(), table: null };
+    let rows = tableLines.map(parseMarkdownTableRow).filter((row) => row && !isMarkdownTableSeparator(row));
+    if (rows.length < 2) return { stemLines: sourceLines.slice(), table: null };
+    const colCount = Math.max(...rows.map((row) => row.length));
+    rows = rows.map((row) => {
+      const cells = row.slice(0, colCount);
+      while (cells.length < colCount) cells.push('');
+      return cells;
+    });
+    const table = normalizeQuestionTable(rows);
+    if (!table) return { stemLines: sourceLines.slice(), table: null };
+    return {
+      stemLines: sourceLines.filter((_, index) => index < start || index >= end),
+      table
+    };
+  }
+
+  function serializeQuestionTable(table) {
+    const rows = Array.isArray(table) ? table : [];
+    if (rows.length === 0) return '';
+    const formatRow = (row) => `| ${row.map((cell) => String(cell == null ? '' : cell).replace(/\|/g, '｜')).join(' | ')} |`;
+    const lines = [formatRow(rows[0])];
+    lines.push(`| ${rows[0].map(() => '---').join(' | ')} |`);
+    rows.slice(1).forEach((row) => lines.push(formatRow(row)));
+    return lines.join('\n');
+  }
+
   function getQuestionOptions(question) {
     if (question.type === 'judge') return JUDGE_OPTIONS.map((item) => ({ ...item }));
     if (question.type === 'single' || question.type === 'multiple') {
@@ -4700,7 +4850,7 @@ D. 选项四
         return option ? `${key}. ${option.text}` : key;
       }).join('；');
     }
-    if (question.type === 'fill' || question.type === 'chem') {
+    if (question.type === 'fill' || question.type === 'chem' || question.type === 'table') {
       const parsed = parseFillAnswer(question.answer);
       const parts = parsed.groups.map((group) => group.join(' / '));
       if (parsed.unordered) parts.unshift('（顺序不限）');
@@ -4777,9 +4927,9 @@ D. 选项四
     return groups.map((_, i) => find(i, new Set()));
   }
 
-  function evaluateFill(question, values) {
+  function evaluateFill(question, values, forceOrdered = false) {
     const parsed = parseFillAnswer(question.answer);
-    return fillMatched(parsed.groups, values, parsed.unordered);
+    return fillMatched(parsed.groups, values, forceOrdered ? false : parsed.unordered);
   }
 
   // ============================================================
@@ -5334,6 +5484,7 @@ D. 选项四
 
       let options = [];
       let answer = '';
+      let table = [];
       const rawAnswer = typeof rawQuestion.answer === 'string' ? rawQuestion.answer.trim() : '';
 
       if (type === 'single' || type === 'multiple') {
@@ -5384,6 +5535,17 @@ D. 选项四
           throw new Error(`填空题“${truncateText(stem, 24)}”的答案不能有空项`);
         }
         answer = parts.join('|');
+      } else if (type === 'table') {
+        table = normalizeQuestionTable(rawQuestion.table);
+        if (!table) throw new Error(`填表题“${truncateText(stem, 24)}”缺少有效的表格数据`);
+        const blankCount = countTableBlanks(table);
+        if (blankCount === 0) throw new Error(`填表题“${truncateText(stem, 24)}”的表格中没有填写空位`);
+        const parts = splitFillAnswer(rawAnswer);
+        if (parts.some((part) => !part)) throw new Error(`填表题“${truncateText(stem, 24)}”的答案不能有空项`);
+        if (parts.length !== blankCount) {
+          throw new Error(`填表题“${truncateText(stem, 24)}”有 ${blankCount} 个空，但只有 ${parts.length} 个答案`);
+        }
+        answer = parts.join('|');
       } else {
         answer = explanation;
       }
@@ -5404,6 +5566,7 @@ D. 选项四
         stem,
         options,
         answer,
+        table,
         explanation,
         knowledgeId,
         importance,
@@ -5452,11 +5615,13 @@ D. 选项四
       const subjects = [];
       let dropped = 0;
       const legacyBeforeChem = !(Number(parsed.schemaVersion) >= 2);
+      const legacyBeforeTable = !(Number(parsed.schemaVersion) >= 6);
       parsed.subjects.forEach((rawSubject) => {
         try {
           const normalizedSubject = normalizeSubjectData(rawSubject);
           // v1 -> v2：旧科目此前没有“结构式填空”可选项，迁移时默认启用；之后用户仍可在科目设置里停用。
           if (legacyBeforeChem && !normalizedSubject.enabledTypes.includes('chem')) normalizedSubject.enabledTypes.push('chem');
+          if (legacyBeforeTable && !normalizedSubject.enabledTypes.includes('table')) normalizedSubject.enabledTypes.push('table');
           subjects.push(normalizedSubject);
         } catch (error) {
           dropped += 1;
@@ -7338,7 +7503,8 @@ D. 选项四
     ['是非题', 'judge'], ['判断题', 'judge'], ['判断', 'judge'],
     ['填空题', 'fill'], ['填空', 'fill'],
     ['简答题', 'short'], ['简答', 'short'],
-    ['计算分析题', 'calc'], ['计算题', 'calc'], ['计算', 'calc']
+    ['计算分析题', 'calc'], ['计算题', 'calc'], ['计算', 'calc'],
+    ['填表题', 'table'], ['填表', 'table']
   ];
   const EXAM_TYPE_LOOKUP = new Map(EXAM_TYPE_WORDS);
   const EXAM_META_KEYS = /^(名称|试卷名称|考试名称|标题|title)$/i;
@@ -7456,7 +7622,7 @@ D. 选项四
 
   // 兼容没有显式【模拟考试设置】标记、但在题目前写了“考试时长/题型分布/单选20题”等组卷信息的导入文件。
   const EXAM_AUTO_KEY_RE = /^(?:试卷名称|考试名称|考试时长|建议时长|考试时间|时长|总题数|总题量|考试题数|题目总数|题型分布|考试题型|组卷要求|组卷规则|考试设置|总分|满分)\s*[：:]/;
-  const EXAM_AUTO_TYPE_RE = /^(?:[（(]?[一二三四五六七八九十0-9]+[）)、.．]\s*)?(?:\d+\s*(?:道|题|小题)\s*)?(?:化学结构式填空|结构式填空|化学式填空|单项选择题|单项选择|单选题|单选|多项选择题|多项选择|多选题|多选|判断题|判断|填空题|填空|简答题|简答|计算分析题|计算题|计算|结构式)(?:题)?(?:[（(][^）)]*\d+\s*(?:道|题|小题)[^）)]*[）)]|[：:]?\s*(?:共|计)?\s*\d+\s*(?:道|题|小题))/;
+  const EXAM_AUTO_TYPE_RE = /^(?:[（(]?[一二三四五六七八九十0-9]+[）)、.．]\s*)?(?:\d+\s*(?:道|题|小题)\s*)?(?:化学结构式填空|结构式填空|化学式填空|单项选择题|单项选择|单选题|单选|多项选择题|多项选择|多选题|多选|判断题|判断|填空题|填空|简答题|简答|计算分析题|计算题|计算|填表题|填表|结构式)(?:题)?(?:[（(][^）)]*\d+\s*(?:道|题|小题)[^）)]*[）)]|[：:]?\s*(?:共|计)?\s*\d+\s*(?:道|题|小题))/;
 
   function isExamSettingLine(line) {
     const text = String(line || '').trim();
@@ -8087,6 +8253,7 @@ D. 选项四
       <p class="field-hint">【知识点部分】下使用“# 章节名”“## ★★★ 知识点标题”和正文；【题目部分】下每道题以“=== 题型：… | 重要程度：… | 关联知识点：…”开头。只含其中一部分时可以直接省略另一个标记；未写标记但只含一种结构时也会自动识别。</p>
       <p class="field-hint"><b>资料库重点速览：</b>资料库默认只显示考试最需要的重点词句和关键词。正文中可写“重点：…”“关键词：…”或“【重点】…【详细】…”明确指定；旧资料或未写标记时，会自动从正文提炼重点，完整正文仍保留在“查看详细内容”中。导入草稿里可修改重点词句，留空则自动提炼。</p>
       <p class="field-hint"><b>模拟考试组卷规则（可选）：</b>在【模拟考试设置】标记下写“试卷名称：… / 考试时长：90分钟 / 总题数：50 / 单选题 20题、多选题 10题、判断题 10题”等内容，确认导入后会保存到当前科目。规定了题型则按题型组卷，未规定题型时自动从可用题型均衡组卷。</p>
+      <p class="field-hint"><b>填表题：</b>题型写“填表”或“填表题”；题干中写 Markdown 表格，例如表头下方用“| --- | --- |”分隔，空位用 <code>____</code> 或 <code>{{1}}</code> 标记。答案按从左到右、从上到下用 | 分隔，数量必须与空位数一致。</p>
       <p class="field-hint">判断题固定 A.正确 / B.错误；填空多个空用 | 分隔；简答、计算题无选项，解析即参考答案。当前科目启用题型：${subject.enabledTypes.map(typeLabel).join('、')}。</p>
       <p class="field-hint">题目关联知识点会自动匹配本科目资料库；同一批导入中勾选了新知识点时也会一并匹配。匹配不到会置空并提示。当前科目未启用或不支持的题型会<b>自动剔除并提示</b>，无需逐条取消勾选。草稿区按知识点和题目分区，每页显示 ${DRAFT_PAGE_SIZE} 条，可逐条编辑、删除；知识点可批量设置重要程度；与库内已有标题或题目重复的草稿会标出“疑似重复”并默认不勾选。</p>`;
   }
@@ -8484,6 +8651,7 @@ D. 选项四
           stem: item.stem,
           options: item.options.map((option) => ({ key: option.key, text: option.text })),
           answer: item.answer,
+          table: Array.isArray(item.table) ? item.table.map((row) => row.slice()) : [],
           explanation: item.explanation,
           knowledgeId,
           importance: item.importance,
@@ -8704,7 +8872,8 @@ D. 选项四
     '填空': 'fill', '填空题': 'fill',
     '简答': 'short', '简答题': 'short',
     '计算题': 'calc', '计算': 'calc',
-    '结构式填空': 'chem', '化学结构式填空': 'chem', '结构式': 'chem', '化学式填空': 'chem'
+    '结构式填空': 'chem', '化学结构式填空': 'chem', '结构式': 'chem', '化学式填空': 'chem',
+    '填表': 'table', '填表题': 'table', '表格填空': 'table', '表格题': 'table'
   });
 
   function collectQuestionParseErrors(parsed) {
@@ -8802,6 +8971,7 @@ D. 选项四
         stem: '',
         options: [],
         answer: '',
+        table: [],
         explanation: '',
         knowledgeId: null,
         importance: 2,
@@ -8880,6 +9050,7 @@ D. 选项四
     let stem = '';
     let options = [];
     let answer = '';
+    let table = [];
 
     if (type && !isSubjective) {
       const preLines = answerIndex >= 0
@@ -8916,6 +9087,19 @@ D. 选项四
           if (parts.some((part) => !part)) errors.push('填空题答案不能有空项；多个空请用 | 分隔。');
           answer = parts.join('|');
         }
+      } else if (type === 'table') {
+        const tableResult = extractMarkdownTableFromLines(preLines);
+        stem = tableResult.stemLines.join('\n').trim();
+        table = tableResult.table || [];
+        if (!table.length) errors.push('填表题需要在题干中写 Markdown 表格（至少包含表头和一行数据）。');
+        const blankCount = countTableBlanks(table);
+        if (table.length && blankCount === 0) errors.push('填表题表格中至少要有 1 个空，用 ____ 或 {{1}} 标记。');
+        if (answerIndex >= 0) {
+          const parts = answerRaw.split(/[|｜]/).map((part) => part.trim());
+          if (parts.some((part) => !part)) errors.push('填表题每个空的答案都不能为空；多个空请用 | 分隔。');
+          if (blankCount > 0 && parts.length !== blankCount) errors.push(`表格中有 ${blankCount} 个空，但答案有 ${parts.length} 项。`);
+          answer = parts.join('|');
+        }
       }
     } else if (isSubjective) {
       const preLines = answerIndex >= 0
@@ -8943,6 +9127,7 @@ D. 选项四
       stem,
       options: options.map((option) => ({ ...option })),
       answer,
+      table,
       explanation,
       knowledgeId,
       importance,
@@ -9245,6 +9430,7 @@ D. 选项四
         multiple: '多选题需要至少 2 个选项，至少标记 1 个正确选项。选项最多 26 个。',
         judge: '判断题固定为 A.正确、B.错误，请选择正确答案。',
         fill: '在“正确答案”中填写答案；有多个空时用 | 分隔，例如：x | x^2/2。',
+        table: '在表格中用 ____ 或 {{1}} 标记空位；答案按从左到右、从上到下的顺序，多个空用 | 分隔。',
         chem: '用化学式、反应式或 smiles:结构 填写答案；多个空用 |，同义答案用 ;，例如：H2SO4 | smiles:CCO;smiles:OCC。',
         short: '参考答案会作为解析展示。提交后不自动判分，由你自评“我会了 / 还不会”。',
         calc: '参考答案会作为解析展示。提交后不自动判分，由你自评“我会了 / 还不会”。'
@@ -9258,10 +9444,12 @@ D. 选项四
     const isSubjective = type === 'short' || type === 'calc';
     const optionsWrapper = body.querySelector('#qOptionsWrapper');
     const fillWrapper = body.querySelector('#qFillWrapper');
+    const tableWrapper = body.querySelector('#qTableWrapper');
     const subjectiveWrapper = body.querySelector('#qSubjectiveWrapper');
     const explanationField = body.querySelector('#qExplanationField');
     if (optionsWrapper) optionsWrapper.hidden = !(isChoice || type === 'judge');
-    if (fillWrapper) fillWrapper.hidden = type !== 'fill' && type !== 'chem';
+    if (fillWrapper) fillWrapper.hidden = type !== 'fill' && type !== 'chem' && type !== 'table';
+    if (tableWrapper) tableWrapper.hidden = type !== 'table';
     if (subjectiveWrapper) subjectiveWrapper.hidden = !isSubjective;
     if (explanationField) explanationField.hidden = isSubjective;
   }
@@ -9311,9 +9499,11 @@ D. 选项四
       return `<optgroup label="${escapeAttr(chapter.title)}">${points}</optgroup>`;
     })).join('');
 
-    const fillLikeType = initialType === 'fill' || initialType === 'chem';
+    const isTable = initialType === 'table';
+    const fillLikeType = initialType === 'fill' || initialType === 'chem' || isTable;
     const fillIsChem = initialType === 'chem';
-    const fillValue = editing && (editing.type === 'fill' || editing.type === 'chem') ? editing.answer : '';
+    const fillValue = editing && (editing.type === 'fill' || editing.type === 'chem' || editing.type === 'table') ? editing.answer : '';
+    const tableTextValue = editing && editing.type === 'table' ? serializeQuestionTable(editing.table) : '';
     const subjectiveValue = editing && (editing.type === 'short' || editing.type === 'calc')
       ? editing.explanation
       : (editing ? editing.explanation : '');
@@ -9338,9 +9528,14 @@ D. 选项四
           <p id="qOptionsHint" class="field-hint"></p>
         </div>
         <div id="qFillWrapper" class="field"${fillLikeType ? '' : ' hidden'}>
-          <span>${fillIsChem ? '正确答案（化学式 / 反应式 / smiles:结构）' : '正确答案'}</span>
-          <input type="text" name="fillAnswer" maxlength="2000" value="${escapeAttr(fillValue)}" placeholder="${fillIsChem ? '多个空用 | 分隔，例如：H2SO4 | smiles:CCO;smiles:OCC' : '多个空用 | 分隔，例如：x | x^2/2'}" autocomplete="off">
-          <p class="field-hint">${fillIsChem ? '化学结构式填空：化学式与反应式直接用 H2SO4、2H2 + O2 -> 2H2O 书写；二维结构式用 smiles: 前缀（同义词用 ;）。题干和解析可用化学标记调用 ce、smiles 等离线渲染命令。' : '多个空用 | 分隔，系统会为每个空生成一个输入框，并按顺序判分。'}</p>
+          <span>${fillIsChem ? '正确答案（化学式 / 反应式 / smiles:结构）' : isTable ? '各空正确答案（按从左到右、从上到下）' : '正确答案'}</span>
+          <input type="text" name="fillAnswer" maxlength="2000" value="${escapeAttr(fillValue)}" placeholder="${fillIsChem ? '多个空用 | 分隔，例如：H2SO4 | smiles:CCO;smiles:OCC' : isTable ? '多个空用 | 分隔，例如：-156.46 | 219.299 | 349.873' : '多个空用 | 分隔，例如：x | x^2/2'}" autocomplete="off">
+          <p class="field-hint">${fillIsChem ? '化学结构式填空：化学式与反应式直接用 H2SO4、2H2 + O2 -> 2H2O 书写；二维结构式用 smiles: 前缀（同义词用 ;）。题干和解析可用化学标记调用 ce、smiles 等离线渲染命令。' : isTable ? '数量必须与表格中的空位数一致；同义答案用 ; 分隔，例如：100;一百 | 200。' : '多个空用 | 分隔，系统会为每个空生成一个输入框，并按顺序判分。'}</p>
+        </div>
+        <div id="qTableWrapper" class="field"${isTable ? '' : ' hidden'}>
+          <span>表格内容（Markdown 表格）</span>
+          <textarea name="tableText" rows="8" placeholder="| 项目 | 数值一 | 数值二 |&#10;| --- | --- | --- |&#10;| 测站 1 | ____ | ____ |">${escapeHtml(tableTextValue)}</textarea>
+          <p class="field-hint">第一行作为表头；空白用 ____ 或 {{1}} 标记。每个空按“从左到右、从上到下”的顺序对应上面的答案。</p>
         </div>
         <div id="qSubjectiveWrapper" class="field"${isSubjective ? '' : ' hidden'}>
           <span>参考答案（同时作为解析）</span>
@@ -9468,6 +9663,7 @@ D. 选项四
 
         let options = [];
         let answer = '';
+        let table = [];
         let explanation = '';
 
         if (type === 'single' || type === 'multiple') {
@@ -9516,16 +9712,38 @@ D. 选项四
             setModalError('请填写详细解析。');
             return false;
           }
-        } else if (type === 'fill' || type === 'chem') {
+        } else if (type === 'fill' || type === 'chem' || type === 'table') {
           const rawAnswer = String(formData.get('fillAnswer') || '').trim();
           if (!rawAnswer) {
-            setModalError(type === 'chem' ? '请填写化学结构式填空答案。' : '请填写填空题答案。');
+            setModalError(type === 'chem' ? '请填写化学结构式填空答案。' : type === 'table' ? '请填写填表题各空的正确答案。' : '请填写填空题答案。');
             return false;
           }
           const parts = rawAnswer.split(/[|｜]/).map((part) => part.trim());
           if (parts.some((part) => !part)) {
             setModalError('每个空的答案都不能为空；同义答案用 ; 分隔，多个空请用 | 分隔。');
             return false;
+          }
+          if (type === 'table') {
+            const tableText = String(formData.get('tableText') || '').replace(/\r\n?/g, '\n').trim();
+            const tableResult = extractMarkdownTableFromLines(tableText.split('\n').filter((line) => line.trim() !== ''));
+            if (!tableResult.table) {
+              setModalError('请填写有效的 Markdown 表格（第一行表头、第二行分隔线、至少一行数据）。');
+              return false;
+            }
+            if (tableResult.stemLines.some((line) => line.trim() !== '')) {
+              setModalError('表格编辑框中只能填写 Markdown 表格，不要混入其他文字。');
+              return false;
+            }
+            table = tableResult.table;
+            const blankCount = countTableBlanks(table);
+            if (blankCount === 0) {
+              setModalError('表格中至少要有 1 个空，请用 ____ 或 {{1}} 标记。');
+              return false;
+            }
+            if (parts.length !== blankCount) {
+              setModalError(`表格中有 ${blankCount} 个空，但正确答案填了 ${parts.length} 项，请用 | 分隔并补全。`);
+              return false;
+            }
           }
           answer = parts.join('|');
           explanation = String(formData.get('explanation') || '').trim();
@@ -9552,6 +9770,7 @@ D. 选项四
           original.stem = stem;
           original.options = options;
           original.answer = answer;
+          original.table = table;
           original.explanation = explanation;
           original.knowledgeId = knowledgeId;
           original.importance = impValue;
@@ -9564,6 +9783,7 @@ D. 选项四
             stem,
             options,
             answer,
+            table,
             explanation,
             knowledgeId,
             importance: impValue,
@@ -10682,6 +10902,7 @@ D. 选项四
       stem: item.stem,
       options: Array.isArray(item.options) ? item.options.map((option) => ({ key: option.key, text: option.text })) : [],
       answer: item.answer,
+      table: Array.isArray(item.table) ? item.table.map((row) => row.slice()) : [],
       explanation: item.explanation,
       knowledgeId,
       importance: isValidImportance(item.importance) ? Number(item.importance) : 2,
@@ -10848,6 +11069,9 @@ D. 选项四
     if (question.type === 'single' || question.type === 'multiple') {
       (question.options || []).forEach((option) => lines.push(`${option.key}. ${option.text}`));
     }
+    if (question.type === 'table' && Array.isArray(question.table) && question.table.length > 0) {
+      lines.push(serializeQuestionTable(question.table));
+    }
     if (question.type !== 'short' && question.type !== 'calc') lines.push(`答案：${question.answer}`);
     lines.push(`解析：${question.explanation || '暂无解析'}`);
     return lines.join('\n');
@@ -10968,6 +11192,35 @@ D. 选项四
     </section>`;
   }
 
+  function renderTablePracticeInputs(question, result, locked, graded) {
+    const table = normalizeQuestionTable(question.table);
+    if (!table) return '<div class="practice-table-empty">表格数据缺失，请编辑本题补全表格。</div>';
+    const values = result.fillValues || [];
+    const correctFlags = graded && Array.isArray(result.fillCorrect) ? result.fillCorrect : [];
+    let blankIndex = 0;
+    const renderCell = (cell) => {
+      const text = String(cell || '');
+      const pattern = getTableBlankPattern();
+      let last = 0;
+      let match;
+      let html = '';
+      while ((match = pattern.exec(text)) !== null) {
+        html += escapeHtml(text.slice(last, match.index));
+        const index = blankIndex;
+        blankIndex += 1;
+        const value = values[index] || '';
+        const stateClass = graded ? (correctFlags[index] ? ' is-correct' : ' is-wrong') : '';
+        html += `<input type="text" class="practice-fill-input table-fill-input${stateClass}" data-fill-index="${index}" value="${escapeAttr(value)}" placeholder="第 ${index + 1} 空" aria-label="第 ${index + 1} 空" autocomplete="off" spellcheck="false"${locked ? ' disabled' : ''}>`;
+        last = pattern.lastIndex;
+      }
+      html += escapeHtml(text.slice(last));
+      return html;
+    };
+    const header = table[0] ? `<thead><tr>${table[0].map((cell) => `<th>${renderCell(cell)}</th>`).join('')}</tr></thead>` : '';
+    const body = table.slice(1).map((row) => `<tr>${row.map((cell) => `<td>${renderCell(cell)}</td>`).join('')}</tr>`).join('');
+    return `<div class="practice-table-wrap"><table class="question-table">${header}<tbody>${body}</tbody></table></div>`;
+  }
+
   function renderPracticeInputs(question, result) {
     const session = ui.practice.session;
     const isExam = !!(session && session.exam);
@@ -10995,6 +11248,7 @@ D. 选项四
       }).join('');
       return `<div class="practice-options${graded ? ' is-graded' : ''}">${optionsHtml}</div>`;
     }
+    if (question.type === 'table') return renderTablePracticeInputs(question, result, locked, graded);
     if (question.type === 'fill' || question.type === 'chem') {
       const isChemQuestion = question.type === 'chem';
       const parsed = parseFillAnswer(question.answer);
@@ -11318,7 +11572,7 @@ D. 选项四
         showPracticeError(question.type === 'multiple' ? '请至少选择一个答案。' : '请先选择一个答案。');
         return;
       }
-    } else if (question.type === 'fill' || question.type === 'chem') {
+    } else if (question.type === 'fill' || question.type === 'chem' || question.type === 'table') {
       const inputs = Array.from(document.querySelectorAll('.practice-fill-input'));
       const parsed = parseFillAnswer(question.answer);
       if (inputs.length !== parsed.groups.length) {
@@ -11382,8 +11636,10 @@ D. 选项四
         const expectedKeys = getCorrectOptionKeys(question);
         const sel = Array.from(new Set(result.selected || []));
         correct = expectedKeys.length === sel.length && expectedKeys.every((key) => sel.includes(key));
-      } else if (question.type === 'fill' || question.type === 'chem') {
-        const flags = question.type === 'chem' ? evaluateChemFill(question, result.fillValues || []) : evaluateFill(question, result.fillValues || []);
+      } else if (question.type === 'fill' || question.type === 'chem' || question.type === 'table') {
+        const flags = question.type === 'chem'
+          ? evaluateChemFill(question, result.fillValues || [])
+          : evaluateFill(question, result.fillValues || [], question.type === 'table');
         result.fillCorrect = flags;
         correct = flags.every(Boolean);
       }
@@ -11447,7 +11703,7 @@ D. 选项四
       return;
     }
 
-    if (question.type === 'fill' || question.type === 'chem') {
+    if (question.type === 'fill' || question.type === 'chem' || question.type === 'table') {
       const inputs = Array.from(document.querySelectorAll('.practice-fill-input'));
       const parsed = parseFillAnswer(question.answer);
       if (inputs.length !== parsed.groups.length) {
@@ -11461,7 +11717,9 @@ D. 选项四
         inputs[firstEmptyIndex].focus();
         return;
       }
-      const flags = question.type === 'chem' ? evaluateChemFill(question, values) : evaluateFill(question, values);
+      const flags = question.type === 'chem'
+        ? evaluateChemFill(question, values)
+        : evaluateFill(question, values, question.type === 'table');
       const correct = flags.every(Boolean);
       result.fillValues = values;
       result.fillCorrect = flags;
@@ -11749,10 +12007,17 @@ D. 选项四
                 <p class="detail-label">详细解析</p>
                 <div class="detail-content">${escapeHtml(question.explanation || '暂无解析')}</div>
               </div>`;
+          const tableBlock = question.type === 'table' && Array.isArray(question.table)
+            ? `<div class="detail-block">
+                <p class="detail-label">表格</p>
+                <div class="detail-content">${escapeHtml(serializeQuestionTable(question.table))}</div>
+              </div>`
+            : '';
           const linkedBlock = question.knowledgeId
             ? renderLinkedKnowledgeCard(subject, question)
             : '<p class="linked-missing">本题未关联知识点。</p>';
           detailHtml = `<div class="wrong-row__detail">
+            ${tableBlock}
             ${optionsBlock}
             ${answerBlock}
             ${linkedBlock}
@@ -11914,13 +12179,14 @@ D. 选项四
       if (!parsed || typeof parsed !== 'object' || parsed.app !== 'study-library' || !parsed.subject) {
         throw new Error('这不是本应用导出的科目备份文件，缺少必要的备份标识。');
       }
-      if (![1, 2, 3, 4, APP_VERSION].includes(Number(parsed.schemaVersion))) {
+      if (![1, 2, 3, 4, 5, APP_VERSION].includes(Number(parsed.schemaVersion))) {
         throw new Error('这个备份的版本与当前应用不一致，无法导入。');
       }
       let incoming;
       try {
         incoming = normalizeSubjectData(parsed.subject);
         if (Number(parsed.schemaVersion) < 2 && !incoming.enabledTypes.includes('chem')) incoming.enabledTypes.push('chem');
+        if (Number(parsed.schemaVersion) < 6 && !incoming.enabledTypes.includes('table')) incoming.enabledTypes.push('table');
       } catch (error) {
         throw new Error(`备份内容校验失败：${error.message}`);
       }
@@ -12232,6 +12498,14 @@ D. 选项四
           addBlock(`第 ${questionNumber} 题　${typeLabel(question.type)}　${imp.stars} ${imp.label}　累计答错 ${stats.wrongCount || 0} 次`, 'print-question-heading');
           const continuation = `续：第 ${questionNumber} 题`;
           addParagraphs(question.stem, 'print-line', continuation);
+
+          if (question.type === 'table' && Array.isArray(question.table)) {
+            addBlock('表格：', 'print-subheading', { continuation });
+            question.table.forEach((row) => {
+              const cells = row.map((cell) => String(cell || '').replace(/_{4,}|＿{4,}|\{\{\d*\}\}/g, '____'));
+              addBlock(cells.join(' ｜ '), 'print-line', { continuation });
+            });
+          }
 
           const options = getQuestionOptions(question);
           if (options.length > 0) {
