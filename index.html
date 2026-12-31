@@ -2664,6 +2664,247 @@ fieldset.field {
   margin-top: 10px;
 }
 
+.exam-paper-module {
+  margin-top: 20px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.exam-paper-module__head {
+  margin-bottom: 14px;
+}
+
+.exam-paper-module__head h2 {
+  margin: 0 0 5px;
+  font-family: var(--font-heading);
+  font-size: 23px;
+  line-height: 1.45;
+}
+
+.exam-paper-module__head .field-hint {
+  margin: 0;
+}
+
+.exam-paper-upload-box {
+  padding: 13px 14px;
+  border: 1px dashed var(--line-strong);
+  background: var(--surface-muted);
+}
+
+.exam-paper-upload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 12px;
+}
+
+.exam-paper-upload-actions .field-hint {
+  flex: 1 1 260px;
+  margin: 0;
+}
+
+.exam-paper-paste {
+  margin-top: 10px;
+}
+
+.exam-paper-paste summary {
+  cursor: pointer;
+  color: var(--brand-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.exam-paper-paste textarea {
+  margin-top: 8px;
+  min-height: 120px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.exam-paper-paste__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.exam-paper-paste__actions .field-hint {
+  margin: 0;
+}
+
+.exam-upload-preview {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #a9c5b8;
+  border-left: 3px solid var(--brand-2);
+  background: var(--brand-tint);
+}
+
+.exam-upload-preview.is-busy {
+  border-left-color: #c28a3a;
+  background: #fbf3e3;
+  color: var(--warn);
+}
+
+.exam-upload-preview.is-error {
+  border-color: var(--bad-line);
+  border-left-color: var(--bad);
+  background: #fff8f6;
+}
+
+.exam-upload-preview strong {
+  font-size: 14px;
+}
+
+.exam-upload-preview p {
+  margin: 4px 0;
+  color: var(--muted-strong);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.exam-upload-preview.is-busy p,
+.exam-upload-preview.is-error p {
+  color: inherit;
+}
+
+.exam-upload-preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.exam-upload-preview__head p {
+  margin: 2px 0 0;
+}
+
+.exam-upload-preview .field {
+  margin-bottom: 8px;
+}
+
+.exam-upload-warnings {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-top: 1px solid #d9c8a8;
+  background: #fffaf0;
+}
+
+.exam-upload-warnings strong {
+  color: var(--warn);
+  font-size: 12.5px;
+}
+
+.exam-upload-warnings .error-list {
+  margin-top: 4px;
+  color: var(--warn);
+}
+
+.exam-upload-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.exam-paper-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 18px 0 8px;
+}
+
+.exam-paper-list-head h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.exam-paper-list-head span {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.exam-paper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.exam-paper-item {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+}
+
+.exam-paper-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.exam-paper-item__main {
+  min-width: 0;
+}
+
+.exam-paper-item h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.exam-paper-item__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.exam-paper-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.exam-paper-item__composition {
+  margin: 6px 0 0;
+  color: var(--muted-strong);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.exam-paper-item__warning {
+  margin: 5px 0 0;
+  color: var(--warn);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.exam-paper-empty {
+  padding: 16px 14px;
+  border: 1px dashed var(--line-strong);
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.75;
+  text-align: center;
+}
+
 /* 错题本 */
 .wrong-row {
   margin-bottom: 10px;
@@ -3890,6 +4131,32 @@ body.is-printing .toast-region {
     font-size: 13px;
   }
 
+  .exam-paper-module {
+    margin-top: 14px;
+    padding: 15px 14px;
+  }
+
+  .exam-paper-module__head h2 {
+    font-size: 20px;
+  }
+
+  .exam-paper-upload-actions {
+    align-items: flex-start;
+  }
+
+  .exam-paper-item__actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .exam-paper-item__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .exam-upload-preview__head {
+    flex-direction: column;
+  }
+
   .summary-stats {
     gap: 8px;
   }
@@ -4159,7 +4426,7 @@ body.is-printing .toast-region {
 
   const STORAGE_KEY = 'study_data_v1';
   const UI_KEY = 'study_ui_v1';
-  const APP_VERSION = 4;
+  const APP_VERSION = 5;
   const MAX_IMPORT_BYTES = 20 * 1024 * 1024;
   const ASYNC_PARSE_THRESHOLD = 120000;
   const DRAFT_PAGE_SIZE = 20;
@@ -4959,6 +5226,24 @@ D. 选项四
     return { schemaVersion: APP_VERSION, subjects: [] };
   }
 
+  function normalizeExamPaperData(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const duration = Number(raw.durationMinutes);
+    const timestamp = isValidDateString(raw.createdAt) ? raw.createdAt : nowIso();
+    const ids = Array.isArray(raw.questionIds)
+      ? Array.from(new Set(raw.questionIds.map((id) => String(id || '').trim()).filter(Boolean))).slice(0, 500)
+      : [];
+    return {
+      id: safeId(raw.id) || uid('paper'),
+      title: String(raw.title || '').trim().slice(0, 80) || '上传试卷',
+      durationMinutes: Number.isFinite(duration) && duration > 0 ? Math.min(1440, Math.round(duration)) : null,
+      questionIds: ids,
+      sourceName: String(raw.sourceName || '').trim().slice(0, 160),
+      createdAt: timestamp,
+      updatedAt: isValidDateString(raw.updatedAt) ? raw.updatedAt : timestamp
+    };
+  }
+
   function normalizeSubjectData(raw) {
     if (!raw || typeof raw !== 'object') throw new Error('科目数据格式不正确');
     const name = typeof raw.name === 'string' ? raw.name.trim() : '';
@@ -5129,6 +5414,19 @@ D. 选项四
       });
     });
 
+    const rawPapers = Array.isArray(raw.examPapers) ? raw.examPapers : [];
+    const usedPaperIds = new Set();
+    const examPapers = [];
+    rawPapers.slice(0, 100).forEach((rawPaper) => {
+      const paper = normalizeExamPaperData(rawPaper);
+      if (!paper) return;
+      if (usedPaperIds.has(paper.id)) paper.id = uid('paper');
+      usedPaperIds.add(paper.id);
+      // 只保留当前科目题库里仍然存在的题目；停用题型仍保留，之后重新启用可继续使用。
+      paper.questionIds = paper.questionIds.filter((id) => usedQuestionIds.has(id));
+      examPapers.push(paper);
+    });
+
     const subjectTime = isValidDateString(raw.createdAt) ? raw.createdAt : nowIso();
     return {
       id: safeId(raw.id) || uid('sub'),
@@ -5137,6 +5435,7 @@ D. 选项四
       chapters,
       questions,
       examBlueprint: normalizeExamBlueprint(raw.examBlueprint),
+      examPapers,
       createdAt: subjectTime,
       updatedAt: isValidDateString(raw.updatedAt) ? raw.updatedAt : subjectTime
     };
@@ -5270,6 +5569,7 @@ D. 选项四
       questionFilters: defaultQuestionFilters(),
       practice: { settings: defaultPracticeSettings(), session: null },
       examCount: 20,
+      examUpload: null,
       wrongFilters: defaultWrongFilters(),
       wrongExpanded: new Set(),
       print: null
@@ -5297,6 +5597,7 @@ D. 选项四
       questionFilters: defaultQuestionFilters(),
       practice: { settings: defaultPracticeSettings(), session: null },
       examCount: 20,
+      examUpload: null,
       wrongFilters: defaultWrongFilters(),
       wrongExpanded: new Set(),
       print: null
@@ -5735,6 +6036,8 @@ D. 选项四
           enabledTypes,
           chapters: [],
           questions: [],
+          examBlueprint: null,
+          examPapers: [],
           createdAt: timestamp,
           updatedAt: timestamp
         };
@@ -8208,6 +8511,7 @@ D. 选项四
     ui.libraryFilters = defaultLibraryFilters();
     ui.libraryDetailOpenAll = false;
     ui.libraryDetailIds = new Set();
+    ui.examUpload = null;
     ui.questionFilters = defaultQuestionFilters();
     ui.masked = new Set();
     ui.highlightPointId = null;
@@ -9301,6 +9605,11 @@ D. 选项四
         const index = current.questions.findIndex((item) => item.id === questionId);
         if (index < 0) return;
         current.questions.splice(index, 1);
+        if (Array.isArray(current.examPapers)) {
+          current.examPapers.forEach((paper) => {
+            if (Array.isArray(paper.questionIds)) paper.questionIds = paper.questionIds.filter((id) => id !== questionId);
+          });
+        }
         if (ui.practice.session && ui.practice.session.questionIds.includes(questionId)) {
           clearExamClock();
           ui.practice.session = null;
@@ -9968,7 +10277,7 @@ D. 选项四
           ${ui.practice.session && !ui.practice.session.exam && !ui.practice.session.finished ? '<p class="field-hint">开始模拟考试会替换当前未完成的即时练习。</p>' : ''}
         </div>
       </div>
-    </section>`;
+    </section>${renderExamPaperModule(subject)}`;
   }
 
   function renderExamArea(subject) {
@@ -9991,6 +10300,7 @@ D. 选项四
       exam: options.mode === 'exam',
       examTitle: options.examTitle || '',
       examPlan: Array.isArray(options.examPlan) ? options.examPlan : [],
+      paperId: options.paperId || null,
       targetTotal: options.targetTotal || questionIds.length,
       durationSec: Number.isFinite(options.durationSec) && options.durationSec > 0 ? options.durationSec : null,
       startMs: Date.now(),
@@ -10043,6 +10353,541 @@ D. 选项四
     ui.examCount = count;
     const pool = subject.questions.filter((question) => subject.enabledTypes.includes(question.type));
     startExamFromPool(subject, pool, count);
+  }
+
+  // ============================================================
+  // 上传整份试卷：解析 → 预览 → 写入题库 → 生成可反复开考的试卷
+  // ============================================================
+  function getQuestionDedupeKey(question) {
+    return `${question.type}|${normalizeDuplicateText(question.stem)}`;
+  }
+
+  function getExamPaperAvailableQuestions(subject, paper) {
+    if (!subject || !paper) return [];
+    return (paper.questionIds || [])
+      .map((id) => findQuestion(subject, id))
+      .filter((question) => question && subject.enabledTypes.includes(question.type));
+  }
+
+  function getExamPaperGroups(subject, questionIds) {
+    const counts = {};
+    (questionIds || []).forEach((id) => {
+      const question = findQuestion(subject, id);
+      if (question && subject.enabledTypes.includes(question.type)) {
+        counts[question.type] = (counts[question.type] || 0) + 1;
+      }
+    });
+    return TYPES.map((item) => (counts[item.key] ? {
+      type: item.key,
+      requested: counts[item.key],
+      planned: counts[item.key],
+      taken: counts[item.key],
+      available: counts[item.key]
+    } : null)).filter(Boolean);
+  }
+
+  function makeUniqueExamPaperTitle(base, subject, ignoreId = null) {
+    const clean = String(base || '').trim().slice(0, 80) || '上传试卷';
+    const existing = new Set((subject && Array.isArray(subject.examPapers) ? subject.examPapers : [])
+      .filter((paper) => paper.id !== ignoreId)
+      .map((paper) => paper.title));
+    if (!existing.has(clean)) return clean;
+    let index = 2;
+    while (index < 1000) {
+      const suffix = `（${index}）`;
+      const candidate = clean.slice(0, 80 - suffix.length) + suffix;
+      if (!existing.has(candidate)) return candidate;
+      index += 1;
+    }
+    return clean.slice(0, 70) + `（${Date.now().toString(36)}）`;
+  }
+
+  function cleanExamPaperTitleFromFile(fileName) {
+    const base = String(fileName || '')
+      .replace(/^.*[\\/]/, '')
+      .replace(/\.(txt|md|markdown)$/i, '')
+      .replace(/[（(][^（）()]*(?:答案|解析)[^（）()]*[）)]$/i, '')
+      .replace(/[_]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return (base || '上传试卷').slice(0, 80);
+  }
+
+  function summarizeExamPaperItems(items) {
+    const counts = {};
+    (items || []).forEach((item) => {
+      counts[item.type] = (counts[item.type] || 0) + 1;
+    });
+    return TYPES.map((type) => (counts[type.key] ? `${typeLabel(type.key)} ${counts[type.key]} 道` : ''))
+      .filter(Boolean)
+      .join('、') || '暂无题目';
+  }
+
+  function buildExamPaperProposal(parsed, fileName, subject) {
+    const allDrafts = Array.isArray(parsed && parsed.questionDrafts) ? parsed.questionDrafts : [];
+    const validDrafts = allDrafts.filter((draft) => draft && draft.valid !== false && isValidQuestionDraftItem(draft.parsed));
+    const items = validDrafts.map((draft) => draft.parsed);
+    if (items.length === 0) {
+      return {
+        error: '没有识别到可用的题目。请确认文件中使用“=== 题型：…”题目格式，且题型已在当前科目启用。',
+        messages: Array.isArray(parsed && parsed.errors) ? parsed.errors : [],
+        fileName
+      };
+    }
+    if (items.length > 500) {
+      return { error: '试卷超过 500 道题，请拆分后再上传。', messages: [], fileName };
+    }
+    const blueprint = normalizeExamBlueprint(parsed && parsed.examBlueprint);
+    const title = (blueprint && blueprint.title ? blueprint.title : cleanExamPaperTitleFromFile(fileName)).slice(0, 80);
+    const warnings = [];
+    const invalidCount = allDrafts.length - validDrafts.length;
+    if (invalidCount > 0) warnings.push(`有 ${invalidCount} 道题目格式不完整，已跳过；其余题目可正常上传。`);
+    const excludedCount = Array.isArray(parsed && parsed.excludedQuestions) ? parsed.excludedQuestions.length : 0;
+    if (excludedCount > 0) warnings.push(`有 ${excludedCount} 道题因题型未启用或不受支持，已自动跳过。`);
+    const ignoredKnowledge = Array.isArray(parsed && parsed.knowledgeDrafts) ? parsed.knowledgeDrafts.length : 0;
+    if (ignoredKnowledge > 0) warnings.push(`文件中的 ${ignoredKnowledge} 个知识点草稿已忽略；本模块只上传试卷题目。`);
+    const counts = {};
+    items.forEach((item) => { counts[item.type] = (counts[item.type] || 0) + 1; });
+    if (blueprint) {
+      const fixedRules = blueprint.rules.filter((rule) => Number.isInteger(rule.count) && rule.count > 0);
+      fixedRules.forEach((rule) => {
+        const actual = counts[rule.type] || 0;
+        if (actual !== rule.count) warnings.push(`规则写 ${typeLabel(rule.type)} ${rule.count} 题，实际解析 ${actual} 题；已按文件实际题目保存。`);
+      });
+      const allowedTypes = new Set(blueprint.rules.map((rule) => rule.type));
+      const extraTypes = Object.keys(counts).filter((type) => blueprint.rules.length > 0 && !allowedTypes.has(type));
+      if (extraTypes.length > 0) warnings.push(`文件包含组卷规则之外的题型（${extraTypes.map(typeLabel).join('、')}）；已按试卷实际题目保存。`);
+      if (blueprint.totalCount && blueprint.totalCount !== items.length) warnings.push(`规则写总题数 ${blueprint.totalCount}，实际解析 ${items.length} 题；已按文件实际题目保存。`);
+    } else {
+      warnings.push('文件中没有【模拟考试设置】：试卷名称取自文件名，不设倒计时，题目按文件顺序全部保存。');
+    }
+    (Array.isArray(parsed && parsed.errors) ? parsed.errors : []).slice(0, 4).forEach((message) => warnings.push(`解析提示：${message}`));
+    const seen = new Set(subject.questions.map((question) => getQuestionDedupeKey(question)));
+    let addedCount = 0;
+    let reusedCount = 0;
+    items.forEach((item) => {
+      const key = getQuestionDedupeKey(item);
+      if (seen.has(key)) reusedCount += 1;
+      else { seen.add(key); addedCount += 1; }
+    });
+    const cleanName = String(fileName || '粘贴的试卷').slice(0, 160);
+    return {
+      fileName: cleanName,
+      title,
+      durationMinutes: blueprint ? blueprint.durationMinutes : null,
+      items,
+      warnings: Array.from(new Set(warnings)),
+      addedCount,
+      reusedCount,
+      sourceLabel: `上传试卷：${cleanName}`.slice(0, 160)
+    };
+  }
+
+  function renderExamUploadPreviewHtml(upload) {
+    if (!upload) return '';
+    if (upload.busy) {
+      return `<div class="exam-upload-preview is-busy"><strong>正在解析试卷</strong><p>${escapeHtml(upload.fileName || '试卷')} 正在读取并检查题目格式，请稍候…</p></div>`;
+    }
+    if (upload.error) {
+      const messages = Array.isArray(upload.messages) && upload.messages.length > 0
+        ? `<ul class="error-list">${upload.messages.slice(0, 8).map((message) => `<li>${escapeHtml(message)}</li>`).join('')}</ul>`
+        : '';
+      return `<div class="exam-upload-preview is-error">
+        <strong>无法上传试卷</strong>
+        <p>${escapeHtml(upload.error)}</p>
+        ${messages}
+        <div class="exam-upload-preview__actions"><button type="button" class="btn btn-secondary btn-small" data-action="exam-paper-cancel-upload">关闭</button></div>
+      </div>`;
+    }
+    const warnings = Array.isArray(upload.warnings) && upload.warnings.length > 0
+      ? `<div class="exam-upload-warnings"><strong>上传前请留意</strong><ul class="error-list">${upload.warnings.map((message) => `<li>${escapeHtml(message)}</li>`).join('')}</ul></div>`
+      : '';
+    const duration = upload.durationMinutes ? `${upload.durationMinutes} 分钟` : '不设倒计时';
+    return `<div class="exam-upload-preview">
+      <div class="exam-upload-preview__head">
+        <div><strong>试卷解析预览</strong><p>来源：${escapeHtml(upload.fileName || '粘贴的试卷')}</p></div>
+        <div class="exam-summary-badges"><span class="badge badge--brand">${upload.items.length} 道题</span><span class="badge">${escapeHtml(duration)}</span></div>
+      </div>
+      <label class="field"><span>试卷名称</span>
+        <input type="text" id="examUploadTitle" maxlength="80" value="${escapeAttr(upload.title || '')}" autocomplete="off">
+      </label>
+      <p class="field-hint">题型构成：${escapeHtml(summarizeExamPaperItems(upload.items))}。预计写入题库：新增 ${upload.addedCount} 道，复用 ${upload.reusedCount} 道（已存在的题目不会重复添加）。</p>
+      ${warnings}
+      <div class="exam-upload-preview__actions">
+        <button type="button" class="btn btn-primary" data-action="exam-paper-save">保存试卷</button>
+        <button type="button" class="btn btn-primary" data-action="exam-paper-save-start">保存并开始考试</button>
+        <button type="button" class="btn btn-secondary" data-action="exam-paper-cancel-upload">取消</button>
+      </div>
+    </div>`;
+  }
+
+  function renderExamPaperItem(subject, paper) {
+    const available = getExamPaperAvailableQuestions(subject, paper);
+    const unavailable = Math.max(0, (paper.questionIds || []).length - available.length);
+    const composition = getExamPaperGroups(subject, available.map((question) => question.id))
+      .map((group) => `${typeLabel(group.type)} ${group.taken} 道`)
+      .join('、') || '暂无可用题目';
+    const duration = paper.durationMinutes ? ` · ${paper.durationMinutes} 分钟` : '';
+    const source = paper.sourceName ? ` · 来源：${escapeHtml(paper.sourceName)}` : '';
+    return `<article class="exam-paper-item">
+      <div class="exam-paper-item__head">
+        <div class="exam-paper-item__main">
+          <h3>${escapeHtml(paper.title)}</h3>
+          <p class="exam-paper-item__meta">可用 ${available.length} / ${(paper.questionIds || []).length} 题${duration}${source}</p>
+        </div>
+        <div class="exam-paper-item__actions">
+          <button type="button" class="btn btn-primary btn-small" data-action="start-exam-paper" data-paper-id="${escapeAttr(paper.id)}"${available.length === 0 ? ' disabled' : ''}>开始考试</button>
+          <button type="button" class="btn btn-secondary btn-small" data-action="export-exam-paper" data-paper-id="${escapeAttr(paper.id)}"${available.length === 0 ? ' disabled' : ''}>导出</button>
+          <button type="button" class="btn btn-ghost btn-small" data-action="rename-exam-paper" data-paper-id="${escapeAttr(paper.id)}">重命名</button>
+          <button type="button" class="btn btn-danger btn-small" data-action="delete-exam-paper" data-paper-id="${escapeAttr(paper.id)}">删除</button>
+        </div>
+      </div>
+      <p class="exam-paper-item__composition">题型构成：${escapeHtml(composition)}</p>
+      ${unavailable > 0 ? `<p class="exam-paper-item__warning">有 ${unavailable} 道题已删除或题型停用，当前不可用；开考时会自动跳过。</p>` : ''}
+    </article>`;
+  }
+
+  function renderExamPaperModule(subject) {
+    const papers = (Array.isArray(subject.examPapers) ? subject.examPapers : [])
+      .slice()
+      .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    const busy = Boolean(ui.examUpload && ui.examUpload.busy);
+    const listHtml = papers.length > 0
+      ? papers.map((paper) => renderExamPaperItem(subject, paper)).join('')
+      : '<div class="exam-paper-empty">还没有上传试卷。上传后可以反复开考、重命名、导出或删除，不影响题库中原有的组卷方式。</div>';
+    return `<section class="exam-paper-module" aria-label="上传试卷">
+      <div class="exam-paper-module__head">
+        <div>
+          <p class="eyebrow">试卷上传</p>
+          <h2>上传整份试卷，直接开考</h2>
+          <p class="field-hint">支持 .txt / .md，题目格式与“导入资料与题目”一致，也可以带【模拟考试设置】。上传后先预览，确认后才会写入题库和试卷列表；题库里已有的题目自动复用，不重复添加。</p>
+        </div>
+      </div>
+      <div class="exam-paper-upload-box">
+        <div class="exam-paper-upload-actions">
+          <label class="btn btn-primary file-label" for="examPaperFileInput">选择试卷文件</label>
+          <input type="file" id="examPaperFileInput" class="visually-hidden" accept=".txt,.md,.markdown,text/plain,text/markdown" data-exam-paper-file${busy ? ' disabled' : ''}>
+          <span class="field-hint">只读取本地文件，不上传网络；UTF-8 / GBK / UTF-16 自动识别。</span>
+        </div>
+        <details class="exam-paper-paste">
+          <summary>或粘贴试卷文字</summary>
+          <textarea id="examPaperText" rows="6" placeholder="粘贴带有“=== 题型：…”题目标题的试卷文字。" autocomplete="off" spellcheck="false"${busy ? ' readonly' : ''}></textarea>
+          <div class="exam-paper-paste__actions">
+            <button type="button" class="btn btn-secondary btn-small" data-action="exam-paper-parse-text"${busy ? ' disabled' : ''}>解析试卷文字</button>
+            <span class="field-hint">解析结果会先显示预览，不会立刻改动现有题库。</span>
+          </div>
+        </details>
+      </div>
+      ${renderExamUploadPreviewHtml(ui.examUpload)}
+      <div class="exam-paper-list-head">
+        <h3>我的上传试卷</h3>
+        <span>${papers.length} 份</span>
+      </div>
+      <div class="exam-paper-list">${listHtml}</div>
+    </section>`;
+  }
+
+  async function runExamPaperParse(text, fileName, subject) {
+    const label = String(fileName || '粘贴的试卷').slice(0, 160);
+    try {
+      const parsed = text.length >= ASYNC_PARSE_THRESHOLD
+        ? await parseImportDraftBundleAsync(text, subject, { originName: label })
+        : parseImportDraftBundle(text, subject, { originName: label });
+      if (ui.subjectId !== subject.id || getSubject() !== subject) return;
+      const proposal = buildExamPaperProposal(parsed, label, subject);
+      ui.examUpload = proposal.error
+        ? { error: proposal.error, messages: proposal.messages || [], fileName: label }
+        : proposal;
+    } catch (error) {
+      if (ui.subjectId !== subject.id || getSubject() !== subject) return;
+      ui.examUpload = {
+        error: error && error.message ? error.message : '解析试卷时发生错误，请检查文件格式后重试。',
+        messages: [],
+        fileName: label
+      };
+    }
+    if (getSubject() === subject) renderApp({ keepScroll: true });
+  }
+
+  async function parseExamPaperText(rawText, fileName = '粘贴的试卷') {
+    const subject = getSubject();
+    if (!subject) return;
+    const text = normalizeExtractedText(rawText);
+    const label = String(fileName || '粘贴的试卷').slice(0, 160);
+    if (!text) {
+      showToast('请先选择试卷文件或粘贴试卷文字。', 'info');
+      return;
+    }
+    if (ui.examUpload && ui.examUpload.busy) {
+      showToast('正在解析上一份试卷，请稍候。', 'info');
+      return;
+    }
+    ui.examUpload = { busy: true, fileName: label };
+    renderApp({ keepScroll: true });
+    await new Promise((resolve) => window.setTimeout(resolve, 0));
+    await runExamPaperParse(text, label, subject);
+  }
+
+  async function handleExamPaperFile(file) {
+    if (!file) return;
+    const name = String(file.name || '试卷.txt').slice(0, 160);
+    if (!/\.(txt|md|markdown)$/i.test(name)) {
+      showToast('目前支持上传 .txt / .md 试卷文件。请把试卷保存为纯文本后重试。', 'info', 4800);
+      return;
+    }
+    if (file.size > MAX_IMPORT_BYTES) {
+      showToast(`文件超过 ${Math.round(MAX_IMPORT_BYTES / 1024 / 1024)} MB，请拆分后再上传。`, 'info', 5000);
+      return;
+    }
+    const subject = getSubject();
+    if (!subject) return;
+    if (ui.examUpload && ui.examUpload.busy) {
+      showToast('正在解析上一份试卷，请稍候。', 'info');
+      return;
+    }
+    ui.examUpload = { busy: true, fileName: name };
+    renderApp({ keepScroll: true });
+    await new Promise((resolve) => window.setTimeout(resolve, 0));
+    try {
+      const text = normalizeExtractedText(decodeTextBuffer(await file.arrayBuffer()));
+      if (!text) throw new Error('文件中没有可读取的文字。');
+      await runExamPaperParse(text, name, subject);
+    } catch (error) {
+      if (ui.subjectId !== subject.id || getSubject() !== subject) return;
+      ui.examUpload = {
+        error: error && error.message ? error.message : '读取试卷文件失败，请检查文件后重试。',
+        messages: [],
+        fileName: name
+      };
+      renderApp({ keepScroll: true });
+    }
+  }
+
+  function parseExamPaperPastedText() {
+    const textarea = document.getElementById('examPaperText');
+    if (!textarea) return;
+    parseExamPaperText(textarea.value, '粘贴的试卷');
+  }
+
+  function createQuestionRecordFromImportItem(item, subject, sourceLabel, timestamp) {
+    let knowledgeId = item.knowledgeId && findPoint(subject, item.knowledgeId) ? item.knowledgeId : null;
+    if (!knowledgeId && item._knowledgeTitle) {
+      const title = String(item._knowledgeTitle).trim();
+      const match = allPoints(subject).find((entry) => entry.point.title === title);
+      if (match) knowledgeId = match.point.id;
+    }
+    return {
+      id: uid('q'),
+      type: item.type,
+      stem: item.stem,
+      options: Array.isArray(item.options) ? item.options.map((option) => ({ key: option.key, text: option.text })) : [],
+      answer: item.answer,
+      explanation: item.explanation,
+      knowledgeId,
+      importance: isValidImportance(item.importance) ? Number(item.importance) : 2,
+      source: sourceLabel,
+      stats: createDefaultStats(),
+      createdAt: timestamp,
+      updatedAt: timestamp
+    };
+  }
+
+  function saveUploadedExamPaper(startAfter = false) {
+    const subject = getSubject();
+    const upload = ui.examUpload;
+    if (!subject || !upload || upload.busy || upload.error || !Array.isArray(upload.items) || upload.items.length === 0) return;
+    const timestamp = nowIso();
+    const oldQuestionCount = subject.questions.length;
+    const oldExamPapers = Array.isArray(subject.examPapers) ? subject.examPapers.slice() : [];
+    const oldUpdatedAt = subject.updatedAt;
+    const byKey = new Map();
+    subject.questions.forEach((question) => byKey.set(getQuestionDedupeKey(question), question.id));
+    const paperIds = new Set();
+    const questionIds = [];
+    let added = 0;
+    let reused = 0;
+    try {
+      upload.items.forEach((item) => {
+        if (!TYPE_MAP[item.type] || !subject.enabledTypes.includes(item.type)) {
+          throw new Error(`试卷中包含当前科目未启用的题型：${typeLabel(item.type)}，请先在科目设置中启用。`);
+        }
+        const key = getQuestionDedupeKey(item);
+        let questionId = byKey.get(key);
+        if (!questionId) {
+          const question = createQuestionRecordFromImportItem(item, subject, upload.sourceLabel || '上传试卷', timestamp);
+          subject.questions.push(question);
+          questionId = question.id;
+          byKey.set(key, questionId);
+          added += 1;
+        } else {
+          reused += 1;
+        }
+        if (!paperIds.has(questionId)) {
+          paperIds.add(questionId);
+          questionIds.push(questionId);
+        }
+      });
+      if (questionIds.length === 0) throw new Error('试卷中没有可保存的题目。');
+      const title = String(upload.title || '').trim().slice(0, 80) || '上传试卷';
+      const paper = {
+        id: uid('paper'),
+        title: makeUniqueExamPaperTitle(title, subject),
+        durationMinutes: Number.isFinite(Number(upload.durationMinutes)) && Number(upload.durationMinutes) > 0
+          ? Math.min(1440, Math.round(Number(upload.durationMinutes)))
+          : null,
+        questionIds,
+        sourceName: upload.fileName || '',
+        createdAt: timestamp,
+        updatedAt: timestamp
+      };
+      if (!Array.isArray(subject.examPapers)) subject.examPapers = [];
+      subject.examPapers.unshift(paper);
+      touchSubject(subject);
+      if (!saveState()) throw new Error('SAVE_FAILED');
+      ui.examUpload = null;
+      renderApp({ keepScroll: true });
+      showToast(`已保存试卷“${paper.title}”，共 ${questionIds.length} 题（新增 ${added} 题，复用 ${reused} 题）。`, 'success', 4800);
+      if (startAfter) startExamPaper(paper.id);
+    } catch (error) {
+      subject.questions.length = oldQuestionCount;
+      subject.examPapers = oldExamPapers;
+      subject.updatedAt = oldUpdatedAt;
+      if (error && error.message === 'SAVE_FAILED') {
+        renderApp({ keepScroll: true });
+        showToast('本地存储空间不足，试卷未保存；请先导出备份或清理空间后重试。', 'error', 6000);
+      } else {
+        showToast(error && error.message ? error.message : '保存试卷失败。', 'error', 5000);
+      }
+    }
+  }
+
+  function startExamPaper(paperId) {
+    const subject = getSubject();
+    const paper = subject && Array.isArray(subject.examPapers)
+      ? subject.examPapers.find((item) => item.id === paperId)
+      : null;
+    if (!paper) return;
+    const available = getExamPaperAvailableQuestions(subject, paper);
+    if (available.length === 0) {
+      showToast('这份试卷没有当前可用的题目，请检查题目是否被删除或题型是否停用。', 'info', 4600);
+      return;
+    }
+    const skipped = Math.max(0, (paper.questionIds || []).length - available.length);
+    if (skipped > 0) showToast(`试卷中有 ${skipped} 道题已删除或题型停用，本次将跳过。`, 'info', 4200);
+    const ids = available.map((question) => question.id);
+    startPracticeSession(ids, {
+      source: 'exam',
+      mode: 'exam',
+      examTitle: paper.title,
+      examPlan: getExamPaperGroups(subject, ids),
+      paperId: paper.id,
+      targetTotal: ids.length,
+      durationSec: paper.durationMinutes ? paper.durationMinutes * 60 : null
+    });
+  }
+
+  function renameExamPaperRequest(paperId) {
+    const subject = getSubject();
+    const paper = subject && Array.isArray(subject.examPapers)
+      ? subject.examPapers.find((item) => item.id === paperId)
+      : null;
+    if (!paper) return;
+    openModal({
+      title: '重命名试卷',
+      size: 'narrow',
+      submitText: '保存名称',
+      html: `<label class="field"><span>试卷名称</span><input type="text" name="title" maxlength="80" value="${escapeAttr(paper.title)}" data-autofocus autocomplete="off"></label>`,
+      onSubmit: (formData) => {
+        const title = String(formData.get('title') || '').trim();
+        if (!title) {
+          setModalError('请填写试卷名称。');
+          return false;
+        }
+        paper.title = makeUniqueExamPaperTitle(title, subject, paper.id);
+        paper.updatedAt = nowIso();
+        touchSubject(subject);
+        saveState();
+        renderApp({ keepScroll: true });
+        showToast('试卷已重命名。', 'success');
+        return true;
+      }
+    });
+  }
+
+  function confirmDeleteExamPaper(paperId) {
+    const subject = getSubject();
+    const paper = subject && Array.isArray(subject.examPapers)
+      ? subject.examPapers.find((item) => item.id === paperId)
+      : null;
+    if (!paper) return;
+    openConfirm({
+      title: '删除试卷',
+      message: `确定删除试卷 <strong>“${escapeHtml(paper.title)}”</strong> 吗？<br>只会删除这份试卷及其组卷记录，题目本身仍保留在题库中。`,
+      confirmText: '确认删除试卷',
+      danger: true,
+      onConfirm: () => {
+        const current = getSubject();
+        if (!current || !Array.isArray(current.examPapers)) return;
+        current.examPapers = current.examPapers.filter((item) => item.id !== paperId);
+        touchSubject(current);
+        saveState();
+        renderApp({ keepScroll: true });
+        showToast('试卷已删除，题目仍保留在题库中。', 'info');
+      }
+    });
+  }
+
+  function serializeQuestionForExamPaper(question, subject) {
+    const point = question.knowledgeId ? findPoint(subject, question.knowledgeId) : null;
+    const knowledgeTitle = point ? point.point.title.replace(/\|/g, '｜') : '';
+    const importance = importanceMeta(question.importance).stars;
+    const lines = [
+      `=== 题型：${typeLabel(question.type)} | 重要程度：${importance} | 关联知识点：${knowledgeTitle}`,
+      question.stem
+    ];
+    if (question.type === 'single' || question.type === 'multiple') {
+      (question.options || []).forEach((option) => lines.push(`${option.key}. ${option.text}`));
+    }
+    if (question.type !== 'short' && question.type !== 'calc') lines.push(`答案：${question.answer}`);
+    lines.push(`解析：${question.explanation || '暂无解析'}`);
+    return lines.join('\n');
+  }
+
+  function buildExamPaperExportText(subject, paper, questions) {
+    const counts = {};
+    questions.forEach((question) => { counts[question.type] = (counts[question.type] || 0) + 1; });
+    const formatLine = TYPES.map((type) => (counts[type.key] ? `${typeLabel(type.key)} ${counts[type.key]} 题` : ''))
+      .filter(Boolean)
+      .join('、');
+    const settings = ['【模拟考试设置】', `试卷名称：${paper.title}`];
+    if (paper.durationMinutes) settings.push(`考试时长：${paper.durationMinutes} 分钟`);
+    settings.push(`总题数：${questions.length}`);
+    if (formatLine) settings.push(formatLine);
+    return [settings.join('\n'), '【题目部分】', questions.map((question) => serializeQuestionForExamPaper(question, subject)).join('\n\n')].join('\n\n');
+  }
+
+  function exportExamPaperRequest(paperId) {
+    const subject = getSubject();
+    const paper = subject && Array.isArray(subject.examPapers)
+      ? subject.examPapers.find((item) => item.id === paperId)
+      : null;
+    if (!paper) return;
+    const questions = getExamPaperAvailableQuestions(subject, paper);
+    if (questions.length === 0) {
+      showToast('这份试卷没有可导出的题目。', 'info');
+      return;
+    }
+    const text = buildExamPaperExportText(subject, paper, questions);
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${sanitizeFileName(paper.title)}-试卷.txt`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast(`已导出试卷“${paper.title}”，共 ${questions.length} 题；导出的文件可以重新上传。`, 'success', 4200);
   }
 
   function startPracticeFromSetup() {
@@ -11069,7 +11914,7 @@ D. 选项四
       if (!parsed || typeof parsed !== 'object' || parsed.app !== 'study-library' || !parsed.subject) {
         throw new Error('这不是本应用导出的科目备份文件，缺少必要的备份标识。');
       }
-      if (![1, 2, 3, APP_VERSION].includes(Number(parsed.schemaVersion))) {
+      if (![1, 2, 3, 4, APP_VERSION].includes(Number(parsed.schemaVersion))) {
         throw new Error('这个备份的版本与当前应用不一致，无法导入。');
       }
       let incoming;
@@ -11675,6 +12520,31 @@ D. 选项四
       case 'start-exam':
         startExamFromSetup();
         break;
+      case 'exam-paper-parse-text':
+        parseExamPaperPastedText();
+        break;
+      case 'exam-paper-save':
+        saveUploadedExamPaper(false);
+        break;
+      case 'exam-paper-save-start':
+        saveUploadedExamPaper(true);
+        break;
+      case 'exam-paper-cancel-upload':
+        ui.examUpload = null;
+        renderApp({ keepScroll: true });
+        break;
+      case 'start-exam-paper':
+        startExamPaper(target.dataset.paperId || '');
+        break;
+      case 'export-exam-paper':
+        exportExamPaperRequest(target.dataset.paperId || '');
+        break;
+      case 'rename-exam-paper':
+        renameExamPaperRequest(target.dataset.paperId || '');
+        break;
+      case 'delete-exam-paper':
+        confirmDeleteExamPaper(target.dataset.paperId || '');
+        break;
       case 'practice-picker-all':
       case 'practice-picker-none': {
         const kind = ['type', 'chapter', 'knowledge'].includes(target.dataset.kind) ? target.dataset.kind : '';
@@ -11774,6 +12644,12 @@ D. 选项四
       const file = target.files && target.files[0];
       target.value = '';
       if (file) handleJsonImportFile(file);
+      return;
+    }
+    if (target.matches('[data-exam-paper-file]')) {
+      const file = target.files && target.files[0];
+      target.value = '';
+      if (file) handleExamPaperFile(file);
       return;
     }
     if (target.matches('[data-import-file-input]')) {
@@ -11928,6 +12804,10 @@ D. 选项四
     if (target.id === 'practiceCount') {
       readPracticeSettingsFromDom();
       updatePracticeHint();
+      return;
+    }
+    if (target.id === 'examUploadTitle') {
+      if (ui.examUpload && !ui.examUpload.busy && !ui.examUpload.error) ui.examUpload.title = target.value;
       return;
     }
     if (target.matches('[data-import-text]')) {
